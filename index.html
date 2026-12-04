@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0F4C5C">
-  <meta name="description" content="Explore historic landmarks, backwaters, beaches, and cultural spots of Alappuzha with itineraries, general cost estimates, and saved places.">
+  <meta name="description" content="Explore historic landmarks, backwaters, beaches, and cultural spots of Alappuzha with itineraries and saved places.">
   <meta property="og:title" content="Alappuzha Historic & Tourist Guide">
-  <meta property="og:description" content="Informational showcase of historic places, backwaters, beaches, itineraries, general travel cost estimates, and visitor notes in Alappuzha.">
+  <meta property="og:description" content="Informational showcase of historic places, backwaters, beaches, itineraries, and visitor notes in Alappuzha.">
   <meta property="og:type" content="website">
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alappuzha%20Historic%20%26%20Tourist%20Guide%22%2C%22short_name%22%3A%22Alappuzha%20Guide%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FAF7F2%22%2C%22theme_color%22%3A%22%230F4C5C%22%7D">
   <title>Alappuzha Historic &amp; Tourist Guide</title>
@@ -96,7 +96,7 @@
     .badge{display:inline-block;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:99px;background:#2D6A4F22;color:var(--em);margin:0 4px 4px 0}
     .badge.g{background:#D9770622;color:var(--gold)}
     .meta{font-size:.84rem;color:var(--mut)}
-    .cost-tag{font-size:.84rem;font-weight:600;color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,transparent);padding:6px 10px;border-radius:10px}
+    .cost-tag{font-size:.83rem;color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,transparent);padding:6px 10px;border-radius:10px}
     .cb ul{margin:0;padding-left:18px;font-size:.88rem}
     .acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap;padding-top:6px}
     .acts .btn{padding:8px 14px;font-size:.85rem}
@@ -116,10 +116,6 @@
     .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
     .panel ul{margin:10px 0 0;padding-left:18px}
     .panel li{margin-bottom:8px}
-    .cost-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
-    .cost-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-    .cost-card h3{font-size:1rem;color:var(--teal);margin-bottom:6px}
-    .cost-card p{margin:0;font-size:.88rem;color:var(--mut)}
     details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
     summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mut)}
 
@@ -146,14 +142,14 @@
   <div class="links" id="links">
     <a class="l" href="#destinations">Destinations</a>
     <a class="l" href="#itinerary">Itineraries</a>
-    <a class="l" href="#history-notes">History &amp; Costs</a>
+    <a class="l" href="#history-notes">History &amp; Notes</a>
   </div>
   <button type="button" class="btn alt desktop-bag" id="bagBtn" aria-label="Open Saved Places">Saved Places (<span id="bagN">0</span>)</button>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <h1>Historic landmarks &amp; destinations of Alappuzha</h1>
-  <p>An informational guide to heritage sites, backwater landscapes, coastal stretches, sample sightseeing routes, and general travel cost notes—with no bookings, inquiries, or payments.</p>
+  <p>An informational guide to heritage sites, backwater landscapes, coastal stretches, and sample sightseeing routes—with no bookings, inquiries, or price quotes.</p>
   <div class="finder" role="group" aria-label="Destination Focus Finder">
     <label>Suggested Route Length
       <select id="fD">
@@ -173,7 +169,6 @@
   </div>
   <div class="strip">
     <span><b>Informational only:</b> No bookings or payments</span>
-    <span><b>General cost notes:</b> Rough estimates only, no quotes</span>
     <span><b>Local storage:</b> Saved places stay in your browser</span>
     <button type="button" class="btn ghost" id="installBtn" style="color:#fff;border-color:#fff;padding:6px 14px;min-height:34px" hidden>Install App</button>
   </div>
@@ -183,10 +178,10 @@
 <main>
   <section id="destinations"><div class="wrap">
     <h2>Historic &amp; tourist destinations</h2>
-    <p class="sub">Explore notable places across Alappuzha with indicative local cost notes. Cards marked “Matches theme” highlight spots aligned with your selected theme.</p>
+    <p class="sub">Explore notable places across Alappuzha. Cards marked “Matches theme” highlight spots aligned with your selected theme.</p>
     <div class="pills" id="catPills" role="group" aria-label="Category filter"></div>
     <div class="bar">
-      <input id="q" type="search" placeholder="Search places, eras, costs, or highlights" aria-label="Search destinations">
+      <input id="q" type="search" placeholder="Search places, eras, or highlights" aria-label="Search destinations">
       <select id="sort" aria-label="Sort">
         <option value="pop">Sort: Featured order</option>
         <option value="name">Sort: Name (A–Z)</option>
@@ -204,9 +199,8 @@
   </div></section>
 
   <section id="history-notes"><div class="wrap">
-    <h2>Regional context, travel costs &amp; visitor notes</h2>
-    <p class="sub">General historical background, indicative expense categories, and practical visitor reminders. Figures are broad reference ranges only—not live fares, quotes, or booking options.</p>
-    <div class="cost-grid" id="costGuides"></div>
+    <h2>Regional context &amp; visitor notes</h2>
+    <p class="sub">General historical background and practical visitor reminders for exploring the region.</p>
     <div class="two">
       <div class="panel">
         <h3>Historical &amp; geographic context</h3>
@@ -227,14 +221,14 @@
 <div class="bnav" aria-label="Mobile navigation">
   <a class="on" href="#destinations"><span>Places</span></a>
   <a href="#itinerary"><span>Routes</span></a>
-  <a href="#history-notes"><span>Costs</span></a>
+  <a href="#history-notes"><span>Notes</span></a>
   <button type="button" id="mBagBtn" aria-label="Open Saved Places"><span>Saved (<span id="mBagN">0</span>)</span></button>
 </div>
 
 <footer><div class="wrap">
-  <p>© 2026 Alappuzha Historic &amp; Tourist Guide. Informational showcase only—no tour packages, bookings, payments, or binding price quotes are offered.</p>
-  <p>Indicative cost ranges, visiting hours, access rules, and seasonal conditions can change; verify directly with official or local sources before traveling. External map links open third-party services not affiliated with this site.</p>
-  <p>Privacy notice: No user accounts, booking forms, payment processors, or tracking cookies are used; saved places are stored locally in your browser via <code>localStorage</code>.</p>
+  <p>© 2026 Alappuzha Historic &amp; Tourist Guide. Informational showcase only—no tour packages, bookings, or fee quotes are offered.</p>
+  <p>Visiting hours, access rules, ticket rates, travel costs, and seasonal conditions can change; verify directly with official or local sources before visiting. External map links open third-party services not affiliated with this site.</p>
+  <p>Privacy notice: No user accounts, booking forms, or tracking cookies are used; saved places are stored locally in your browser via <code>localStorage</code>.</p>
 </div></footer>
 
 <div class="ov" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><button type="button" class="x" data-close aria-label="Close dialog">×</button><div id="mb"></div></div></div>
@@ -244,37 +238,45 @@
 <script>
 const APP_DATA={
   places:[
-    {id:'p1',name:'Alappuzha Beach & Sea Pier',cat:'Beaches',time:'Late afternoon',era:'Colonial & coastal heritage',img:'./images/alappuzha-beach.jpg',costNote:'Indicative cost: Shoreline entry is generally free; local parking, snacks, or nearby rides vary.',hl:['Historic sea pier structure','Coastal promenade and lighthouse area','Evening sea breeze'],note:'Check local safety advisories near the shoreline and pier surroundings.'},
-    {id:'p2',name:'Kuttanad Paddy Backwaters',cat:'Backwaters',time:'Morning',era:'Deltaic wetland landscape',img:'./images/kuttanad-backwaters.jpg',costNote:'Indicative cost: Roadside & bund viewing is free; public ferry or private boat hire varies by route and duration.',hl:['Low-lying paddy fields and bunds','Network of rural canals','Traditional wetland setting'],note:'Morning hours generally offer calmer weather and clear views of the canals.'},
-    {id:'p3',name:'Marari Beach',cat:'Beaches',time:'Morning or late afternoon',era:'Coastal village stretch',img:'./images/marari-beach.jpg',costNote:'Indicative cost: Public beach access is generally free; local transit and parking expenses depend on distance.',hl:['Palm-lined shoreline','Traditional fishing activity','Quiet coastal atmosphere'],note:'Coastal currents vary by season; stay mindful of weather and surf conditions.'},
-    {id:'p4',name:'Punnamada Lake Area',cat:'Backwaters',time:'Afternoon',era:'Historic lakefront & regatta venue',img:'./images/punnamada-lake.jpg',costNote:'Indicative cost: Lakefront access is generally free; water transport or boat options vary widely by vessel type.',hl:['Wide backwater expanse','Known for traditional boat race heritage','Sunset views across the water'],note:'Verify exact access points and local schedules in advance.'},
-    {id:'p5',name:'Pathiramanal Island',cat:'Nature',time:'Morning',era:'Vembanad lake island',img:'./images/pathiramanal-island.jpg',costNote:'Indicative cost: Expect boat transit costs to reach the island plus any applicable conservation/entry rules.',hl:['Small island surrounded by Vembanad Lake','Birdwatching habitat','Dense greenery and quiet trails'],note:'Carry drinking water and sun protection, and follow island conservation rules.'},
-    {id:'p6',name:'Krishnapuram Palace',cat:'Heritage',time:'Morning',era:'18th-century Travancore heritage',img:'./images/krishnapuram-palace.jpg',costNote:'Indicative cost: Nominal museum/palace admission and optional camera/parking charges may apply.',hl:['Traditional Kerala palace architecture','Gajendra Moksham mural panel','Curated historical exhibits'],note:'Confirm opening days and museum timings before planning your visit.'},
-    {id:'p7',name:'Ambalapuzha Sri Krishna Temple',cat:'Heritage',time:'Evening',era:'Historic temple landmark',img:'./images/ambalapuzha-temple.jpg',costNote:'Indicative cost: Temple entry is generally free; optional offerings or nearby meals are separate.',hl:['Classic Kerala temple architecture','Traditional evening lamp lighting','Longstanding cultural heritage'],note:'Observe modest attire, leave footwear outside, and follow temple photography rules.'},
-    {id:'p8',name:'Revi Karunakaran Museum',cat:'Heritage',time:'Afternoon',era:'Art & heritage collection',img:'./images/revi-karunakaran-museum.jpg',costNote:'Indicative cost: Private museum admission ticket applies; verify current rates directly.',hl:['Ivory, porcelain, and decorative arts','Indoor heritage gallery','Quiet cultural stop'],note:'Check current visitor hours and gallery rules before arriving.'},
-    {id:'p9',name:'Alappuzha Lighthouse & Harbor Area',cat:'Heritage',time:'Late afternoon',era:'19th-century maritime landmark',img:'./images/alappuzha-lighthouse.jpg',costNote:'Indicative cost: Nominal tower entry fee may apply when open; harbor area walks are generally free.',hl:['Historic coastal lighthouse tower','Views toward the Arabian Sea and town','Located near the historic sea pier'],note:'Check tower entry hours and weather advisories before visiting.'},
-    {id:'p10',name:'Champakulam Valiyapalli & Canal Stretch',cat:'Heritage',time:'Morning',era:'Historic Kuttanad riverfront heritage',img:'./images/champakulam-valiyapalli.jpg',costNote:'Indicative cost: Church grounds access is generally free; getting there involves local road or boat travel costs.',hl:['Longstanding Christian shrine along Pamba backwaters','Traditional wooden architectural elements','Quiet Kuttanad canal setting'],note:'Observe quiet surroundings, modest dress, and local visitor rules.'},
-    {id:'p11',name:'Thumpoly Beach',cat:'Beaches',time:'Late afternoon',era:'Coastal fishing & beach stretch',img:'./images/thumpoly-beach.jpg',costNote:'Indicative cost: Shoreline access is generally free; local auto/bus/parking costs depend on starting point.',hl:['Less crowded shoreline north of Alappuzha town','Local fishing boats and coastal breeze','Open sunset horizon'],note:'Avoid swimming in rough surf or strong currents and check local safety warnings.'},
-    {id:'p12',name:'Kuttanad Coir & Canal Villages',cat:'Backwaters',time:'Morning',era:'Traditional coir & waterway heritage',img:'./images/kuttanad-coir-villages.jpg',costNote:'Indicative cost: Village & canal sightseeing costs depend mainly on local transport, boat rides, and stops.',hl:['Historic link to Kerala coir processing and boat transport','Interconnected canals, coconut groves, and paddy bunds','Everyday regional lifestyle views'],note:'Keep to public paths and waterways and respect local residents and workers.'}
-  ],
-  costGuides:[
-    ['Local Transit & Getting Around','Budget for buses, auto-rickshaws, taxis, or fuel between town stops, beaches, and Kuttanad. Distances and peak-hour traffic affect total travel time and cost.'],
-    ['Backwaters & Boat Travel','Public ferries are typically budget-friendly for point-to-point canal crossings, whereas private boats vary significantly by boat type, route length, and season.'],
-    ['Entry Tickets & Daily Extras','Many beaches, roadsides, and shrines have free or low entry, while museums/landmarks may charge a modest ticket. Keep separate allowances for water, meals, and parking.']
+    {id:'p1',name:'Alappuzha Beach & Sea Pier',cat:'Beaches',time:'Late afternoon',era:'Colonial & coastal heritage',img:'./images/alappuzha-beach.jpg',costNote:'General cost guide: Beach & sea pier access is typically free; nearby park/activity zones may charge nominal fees (around ₹40–₹50), plus local auto/bus/parking costs.',hl:['Historic sea pier structure','Coastal promenade and lighthouse area','Evening sea breeze'],note:'Check local safety advisories near the shoreline and pier surroundings.'},
+    {id:'p2',name:'Kuttanad Paddy Backwaters',cat:'Backwaters',time:'Morning',era:'Deltaic wetland landscape',img:'./images/kuttanad-backwaters.jpg',costNote:'General cost guide: Viewing canals and bunds along public roads is free; KSRTC/SWTD ferries offer low-cost transit while private boats or taxis vary widely by route and duration.',hl:['Low-lying paddy fields and bunds','Network of rural canals','Traditional wetland setting'],note:'Morning hours generally offer calmer weather and clear views of the canals.'},
+    {id:'p3',name:'Marari Beach',cat:'Beaches',time:'Morning or late afternoon',era:'Coastal village stretch',img:'./images/marari-beach.jpg',costNote:'General cost guide: Public beach access is typically free; plan for local bus, auto, cab, or fuel travel from town plus parking/snacks.',hl:['Palm-lined shoreline','Traditional fishing activity','Quiet coastal atmosphere'],note:'Coastal currents vary by season; stay mindful of weather and surf conditions.'},
+    {id:'p4',name:'Punnamada Lake Area',cat:'Backwaters',time:'Afternoon',era:'Historic lakefront & regatta venue',img:'./images/punnamada-lake.jpg',costNote:'General cost guide: Lakefront areas are generally free to visit; boat rides or water transport vary depending on vessel type, group size, and season.',hl:['Wide backwater expanse','Known for traditional boat race heritage','Sunset views across the water'],note:'Verify exact access points and local schedules in advance.'},
+    {id:'p5',name:'Pathiramanal Island',cat:'Nature',time:'Morning',era:'Vembanad lake island',img:'./images/pathiramanal-island.jpg',costNote:'General cost guide: Account for boat transit to reach the island plus any applicable entry/conservation rules; check boat operators and schedules locally.',hl:['Small island surrounded by Vembanad Lake','Birdwatching habitat','Dense greenery and quiet trails'],note:'Carry drinking water and sun protection, and follow island conservation rules.'},
+    {id:'p6',name:'Krishnapuram Palace',cat:'Heritage',time:'Morning',era:'18th-century Travancore heritage',img:'./images/krishnapuram-palace.jpg',costNote:'General cost guide: Nominal palace/museum entry tickets apply (historically around ₹25–₹35 for adults and ₹5–₹10 for children, plus camera/parking if applicable) plus travel to Kayamkulam/Krishnapuram.',hl:['Traditional Kerala palace architecture','Gajendra Moksham mural panel','Curated historical exhibits'],note:'Confirm opening days and museum timings before planning your visit.'},
+    {id:'p7',name:'Ambalapuzha Sri Krishna Temple',cat:'Heritage',time:'Evening',era:'Historic temple landmark',img:'./images/ambalapuzha-temple.jpg',costNote:'General cost guide: Temple entry is generally free; budget separately for local transport to Ambalapuzha, optional offerings, and meals.',hl:['Classic Kerala temple architecture','Traditional evening lamp lighting','Longstanding cultural heritage'],note:'Observe modest attire, leave footwear outside, and follow temple photography rules.'},
+    {id:'p8',name:'Revi Karunakaran Museum',cat:'Heritage',time:'Afternoon',era:'Art & heritage collection',img:'./images/revi-karunakaran-museum.jpg',costNote:'General cost guide: Museum admission applies (listed around ₹200 for adults and ₹100 for children in tourism guides; confirm current rate at the counter) plus local town transit.',hl:['Ivory, porcelain, and decorative arts','Indoor heritage gallery','Quiet cultural stop'],note:'Check current visitor hours and gallery rules before arriving.'},
+    {id:'p9',name:'Alappuzha Lighthouse & Harbor Area',cat:'Heritage',time:'Late afternoon',era:'19th-century maritime landmark',img:'./images/alappuzha-lighthouse.jpg',costNote:'General cost guide: Harbor/beach walk is generally free; lighthouse/museum entry carries a modest fee (typically around ₹10–₹20 for adults, lower for children, plus camera fee if applicable).',hl:['Historic coastal lighthouse tower','Views toward the Arabian Sea and town','Located near the historic sea pier'],note:'Check tower entry hours and weather advisories before visiting.'},
+    {id:'p10',name:'Champakulam Valiyapalli & Canal Stretch',cat:'Heritage',time:'Morning',era:'Historic Kuttanad riverfront heritage',img:'./images/champakulam-valiyapalli.jpg',costNote:'General cost guide: Visiting the church grounds is generally free; factor in local road or boat travel costs to Champakulam in Kuttanad.',hl:['Longstanding Christian shrine along Pamba backwaters','Traditional wooden architectural elements','Quiet Kuttanad canal setting'],note:'Observe quiet surroundings, modest dress, and local visitor rules.'},
+    {id:'p11',name:'Thumpoly Beach',cat:'Beaches',time:'Late afternoon',era:'Coastal fishing & beach stretch',img:'./images/thumpoly-beach.jpg',costNote:'General cost guide: Shoreline access is typically free; travel costs depend on local bus, auto, cab, or two-wheeler/car fuel from your stay.',hl:['Less crowded shoreline north of Alappuzha town','Local fishing boats and coastal breeze','Open sunset horizon'],note:'Avoid swimming in rough surf or strong currents and check local safety warnings.'},
+    {id:'p12',name:'Kuttanad Coir & Canal Villages',cat:'Backwaters',time:'Morning',era:'Traditional coir & waterway heritage',img:'./images/kuttanad-coir-villages.jpg',costNote:'General cost guide: Village and canal sightseeing costs mainly reflect local road/water transport, boat trips, and personal food or water expenses.',hl:['Historic link to Kerala coir processing and boat transport','Interconnected canals, coconut groves, and paddy bunds','Everyday regional lifestyle views'],note:'Keep to public paths and waterways and respect local residents and workers.'}
   ],
   tips:[
+    ['General travel & ticket costs','Entry fees, boat fares, and local transport costs vary by season, distance, and operator—treat all figures as rough general guidance and verify directly on site.'],
     ['Seasonal & weather awareness','Coastal and backwater conditions shift across summer, monsoon, and post-monsoon months. Check local weather advisories before heading out.'],
     ['Water & shoreline safety','Exercise caution near deep canals, open water, and coastal surf—especially during rough weather or strong currents.'],
     ['Heritage & shrine etiquette','Dress modestly at religious sites, remove footwear where required, and respect rules on photography and quiet spaces.'],
     ['Responsible sightseeing','Keep waterways and beaches free of litter, carry a reusable bottle, and avoid disturbing wildlife or fragile habitats.']
   ],
   plans:{
-    1:{n:'1-Day Route',d:[[['Morning','Punnamada Lake Area','Start around 8:00 AM · Factor local transit & boat options'],['Afternoon','Ambalapuzha Sri Krishna Temple & nearby heritage stop','Midday sightseeing block · Factor local travel & meals'],['Evening','Alappuzha Beach & Sea Pier','Late afternoon to sunset · Generally free shoreline access']]]},
-    2:{n:'2-Day Route',d:[[['Morning','Kuttanad Paddy Backwaters','Start around 7:30 AM · Factor canal/road travel'],['Afternoon','Punnamada Lake Area','Afternoon canal & lake sightseeing'],['Evening','Alappuzha Beach & Sea Pier','Evening coastal walk']],
-      [['Morning','Marari Beach','Morning coastal visit · Factor travel from town'],['Afternoon','Krishnapuram Palace','Historic architecture & exhibits · Nominal entry may apply'],['Evening','Ambalapuzha Sri Krishna Temple','Evening visit']]]},
-    3:{n:'3-Day Route',d:[[['Morning','Kuttanad Paddy Backwaters','Morning wetland & canal views'],['Afternoon','Revi Karunakaran Museum','Indoor art & heritage stop · Entry fee may apply'],['Evening','Punnamada Lake Area','Evening lakefront views']],
-      [['Morning','Pathiramanal Island','Morning nature & birdwatching focus · Factor boat transit'],['Afternoon','Kuttanad & canal surroundings','Afternoon regional exploration'],['Evening','Alappuzha Beach & Sea Pier','Evening shoreline']],
-      [['Morning','Krishnapuram Palace','Historic palace & museum'],['Afternoon','Ambalapuzha surroundings','Afternoon cultural stop'],['Evening','Marari Beach','Evening coastal view']]]}}
+    1:{n:'1-Day Route',d:[[['Morning','Punnamada Lake Area','Start around 8:00 AM'],
+      ['Afternoon','Ambalapuzha Sri Krishna Temple & nearby heritage stop','Midday sightseeing block'],
+      ['Evening','Alappuzha Beach & Sea Pier','Late afternoon to sunset']]]},
+    2:{n:'2-Day Route',d:[[['Morning','Kuttanad Paddy Backwaters','Start around 7:30 AM'],
+      ['Afternoon','Punnamada Lake Area','Afternoon canal & lake sightseeing'],
+      ['Evening','Alappuzha Beach & Sea Pier','Evening coastal walk']],
+      [['Morning','Marari Beach','Morning coastal visit'],
+      ['Afternoon','Krishnapuram Palace','Historic architecture & exhibits'],
+      ['Evening','Ambalapuzha Sri Krishna Temple','Evening visit']]]},
+    3:{n:'3-Day Route',d:[[['Morning','Kuttanad Paddy Backwaters','Morning wetland & canal views'],
+      ['Afternoon','Revi Karunakaran Museum','Indoor art & heritage stop'],
+      ['Evening','Punnamada Lake Area','Evening lakefront views']],
+      [['Morning','Pathiramanal Island','Morning nature & birdwatching focus'],
+      ['Afternoon','Kuttanad & canal surroundings','Afternoon regional exploration'],
+      ['Evening','Alappuzha Beach & Sea Pier','Evening shoreline']],
+      [['Morning','Krishnapuram Palace','Historic palace & museum'],
+      ['Afternoon','Ambalapuzha surroundings','Afternoon cultural stop'],
+      ['Evening','Marari Beach','Evening coastal view']]]}}
 };
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -406,7 +408,6 @@ $('#q').oninput=e=>{S.q=e.target.value;renderA()};
 $('#sort').onchange=e=>{S.sort=e.target.value;renderA()};
 
 pills($('#catPills'),['All','Backwaters','Beaches','Heritage','Nature'],'cat',renderA);
-$('#costGuides').innerHTML=D.costGuides.map(c=>`<div class="cost-card"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('');
 $('#tips').innerHTML=D.tips.map(t=>`<details><summary>${esc(t[0])}</summary><p>${esc(t[1])}</p></details>`).join('');
 
 let deferredPrompt=null;
