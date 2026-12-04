@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0F4C5C">
-  <meta name="description" content="Explore historic landmarks, backwaters, beaches, and cultural spots of Alappuzha with itineraries and saved places.">
+  <meta name="description" content="Explore historic landmarks, backwaters, beaches, and cultural spots of Alappuzha with itineraries, history, travel cost notes, and saved places.">
   <meta property="og:title" content="Alappuzha Historic & Tourist Guide">
-  <meta property="og:description" content="Informational showcase of historic places, backwaters, beaches, itineraries, and visitor notes in Alappuzha.">
+  <meta property="og:description" content="Informational showcase of historic places, backwaters, beaches, itineraries, regional history, travel cost notes, and visitor guidelines in Alappuzha.">
   <meta property="og:type" content="website">
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alappuzha%20Historic%20%26%20Tourist%20Guide%22%2C%22short_name%22%3A%22Alappuzha%20Guide%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FAF7F2%22%2C%22theme_color%22%3A%22%230F4C5C%22%7D">
   <title>Alappuzha Historic &amp; Tourist Guide</title>
@@ -34,7 +34,7 @@
     .wrap{max-width:1120px;margin:auto;padding:0 20px}
     section{padding:60px 0}
     h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--teal);margin-bottom:6px}
-    .sub{color:var(--mut);margin:0 0 24px;max-width:62ch}
+    .sub{color:var(--mut);margin:0 0 24px;max-width:64ch}
 
     nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
     nav.top .wrap{display:flex;align-items:center;gap:14px;height:var(--nav-h)}
@@ -111,11 +111,15 @@
     .slot::before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--terra)}
     .slot b{color:var(--teal)}.slot small{display:block;color:var(--mut)}
 
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
-    @media(max-width:800px){.two{grid-template-columns:1fr}}
+    .two{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:16px}
+    @media(max-width:840px){.two{grid-template-columns:1fr}}
     .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-    .panel ul{margin:10px 0 0;padding-left:18px}
-    .panel li{margin-bottom:8px}
+    .panel ul{margin:12px 0 0;padding-left:18px}
+    .panel li{margin-bottom:10px}
+    .cost-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+    .cost-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+    .cost-card h3{font-size:1rem;color:var(--teal);margin-bottom:6px}
+    .cost-card p{margin:0;font-size:.88rem;color:var(--mut)}
     details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
     summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mut)}
 
@@ -142,14 +146,14 @@
   <div class="links" id="links">
     <a class="l" href="#destinations">Destinations</a>
     <a class="l" href="#itinerary">Itineraries</a>
-    <a class="l" href="#history-notes">History &amp; Notes</a>
+    <a class="l" href="#history-notes">History &amp; Costs</a>
   </div>
   <button type="button" class="btn alt desktop-bag" id="bagBtn" aria-label="Open Saved Places">Saved Places (<span id="bagN">0</span>)</button>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <h1>Historic landmarks &amp; destinations of Alappuzha</h1>
-  <p>An informational guide to heritage sites, backwater landscapes, coastal stretches, and sample sightseeing routes—with no bookings, inquiries, or price quotes.</p>
+  <p>An informational guide to heritage sites, backwater landscapes, coastal stretches, sample sightseeing routes, regional history, and general travel cost notes—with no bookings, inquiries, or price quotes.</p>
   <div class="finder" role="group" aria-label="Destination Focus Finder">
     <label>Suggested Route Length
       <select id="fD">
@@ -181,7 +185,7 @@
     <p class="sub">Explore notable places across Alappuzha. Cards marked “Matches theme” highlight spots aligned with your selected theme.</p>
     <div class="pills" id="catPills" role="group" aria-label="Category filter"></div>
     <div class="bar">
-      <input id="q" type="search" placeholder="Search places, eras, or highlights" aria-label="Search destinations">
+      <input id="q" type="search" placeholder="Search places, eras, costs, or highlights" aria-label="Search destinations">
       <select id="sort" aria-label="Sort">
         <option value="pop">Sort: Featured order</option>
         <option value="name">Sort: Name (A–Z)</option>
@@ -199,15 +203,17 @@
   </div></section>
 
   <section id="history-notes"><div class="wrap">
-    <h2>Regional context &amp; visitor notes</h2>
-    <p class="sub">General historical background and practical visitor reminders for exploring the region.</p>
+    <h2>History, travel costs &amp; visitor notes</h2>
+    <p class="sub">Broader historical context, general travel cost categories, and practical visitor guidelines for exploring Alappuzha. Figures are indicative reference notes only—not live fares, bookings, or quotes.</p>
+
     <div class="two">
       <div class="panel">
         <h3>Historical &amp; geographic context</h3>
         <ul>
-          <li><b>Canal &amp; trade heritage:</b> Alappuzha developed around historic waterways, coastal trade links, and coir/maritime activity along the Malabar coast.</li>
-          <li><b>Kuttanad wetlands:</b> Low-lying deltaic farmland and interconnected canals shape traditional agriculture and village life across the region.</li>
-          <li><b>Architectural &amp; cultural landmarks:</b> Palaces, museums, and centuries-old shrines preserve regional art styles, murals, and local traditions.</li>
+          <li><b>Planned canal &amp; port town:</b> Established in the mid-18th century under Raja Kesavadas in Travancore, Alappuzha was planned with intersecting canals, markets, and a coastal sea pier to connect inland waterways with Arabian Sea shipping.</li>
+          <li><b>Coir &amp; maritime trade legacy:</b> Backwater husk retting, coir manufacturing, and coastal commerce shaped town neighborhoods, docks, and regional trade links across generations.</li>
+          <li><b>Kuttanad wetlands &amp; Kuttanad canals:</b> Low-lying deltaic rice fields, earthen bunds, and interconnected waterways govern seasonal farming, village transport, and everyday life across the region.</li>
+          <li><b>Palaces, museums &amp; historic shrines:</b> Landmarks such as Krishnapuram Palace, Revi Karunakaran Museum, Ambalapuzha Sri Krishna Temple, and Champakulam Valiyapalli preserve regional architecture, murals, art collections, and religious traditions.</li>
         </ul>
       </div>
       <div>
@@ -215,13 +221,16 @@
         <div id="tips"></div>
       </div>
     </div>
+
+    <h3 style="margin-top:28px;color:var(--teal)">General travel &amp; visit cost categories</h3>
+    <div class="cost-grid" id="costGuides"></div>
   </div></section>
 </main>
 
 <div class="bnav" aria-label="Mobile navigation">
   <a class="on" href="#destinations"><span>Places</span></a>
   <a href="#itinerary"><span>Routes</span></a>
-  <a href="#history-notes"><span>Notes</span></a>
+  <a href="#history-notes"><span>History &amp; Costs</span></a>
   <button type="button" id="mBagBtn" aria-label="Open Saved Places"><span>Saved (<span id="mBagN">0</span>)</span></button>
 </div>
 
@@ -250,6 +259,11 @@ const APP_DATA={
     {id:'p10',name:'Champakulam Valiyapalli & Canal Stretch',cat:'Heritage',time:'Morning',era:'Historic Kuttanad riverfront heritage',img:'./images/champakulam-valiyapalli.jpg',costNote:'General cost guide: Visiting the church grounds is generally free; factor in local road or boat travel costs to Champakulam in Kuttanad.',hl:['Longstanding Christian shrine along Pamba backwaters','Traditional wooden architectural elements','Quiet Kuttanad canal setting'],note:'Observe quiet surroundings, modest dress, and local visitor rules.'},
     {id:'p11',name:'Thumpoly Beach',cat:'Beaches',time:'Late afternoon',era:'Coastal fishing & beach stretch',img:'./images/thumpoly-beach.jpg',costNote:'General cost guide: Shoreline access is typically free; travel costs depend on local bus, auto, cab, or two-wheeler/car fuel from your stay.',hl:['Less crowded shoreline north of Alappuzha town','Local fishing boats and coastal breeze','Open sunset horizon'],note:'Avoid swimming in rough surf or strong currents and check local safety warnings.'},
     {id:'p12',name:'Kuttanad Coir & Canal Villages',cat:'Backwaters',time:'Morning',era:'Traditional coir & waterway heritage',img:'./images/kuttanad-coir-villages.jpg',costNote:'General cost guide: Village and canal sightseeing costs mainly reflect local road/water transport, boat trips, and personal food or water expenses.',hl:['Historic link to Kerala coir processing and boat transport','Interconnected canals, coconut groves, and paddy bunds','Everyday regional lifestyle views'],note:'Keep to public paths and waterways and respect local residents and workers.'}
+  ],
+  costGuides:[
+    ['Local Transit & Getting Around','Buses, auto-rickshaws, cabs, or personal vehicles connect town landmarks, beaches, and Kuttanad stops. Total spending depends on point-to-point distances, wait times, fuel, or parking.'],
+    ['Backwaters & Boat Travel','Public ferries and state water transport generally offer low-cost point-to-point rides along fixed routes, while private boats vary substantially by vessel size, duration, group size, and season.'],
+    ['Entry Tickets & Daily Extras','Many beaches, roadsides, and shrines have free or low entry, while select museums and heritage sites charge modest tickets. Keep separate allowances for drinking water, meals, and parking.']
   ],
   tips:[
     ['General travel & ticket costs','Entry fees, boat fares, and local transport costs vary by season, distance, and operator—treat all figures as rough general guidance and verify directly on site.'],
@@ -408,6 +422,7 @@ $('#q').oninput=e=>{S.q=e.target.value;renderA()};
 $('#sort').onchange=e=>{S.sort=e.target.value;renderA()};
 
 pills($('#catPills'),['All','Backwaters','Beaches','Heritage','Nature'],'cat',renderA);
+$('#costGuides').innerHTML=D.costGuides.map(c=>`<div class="cost-card"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('');
 $('#tips').innerHTML=D.tips.map(t=>`<details><summary>${esc(t[0])}</summary><p>${esc(t[1])}</p></details>`).join('');
 
 let deferredPrompt=null;
