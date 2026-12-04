@@ -400,7 +400,7 @@
 
     .card-media {
       position: relative;
-      height: 156px;
+      height: 168px;
       background: var(--sand-warm);
       overflow: hidden;
     }
@@ -500,6 +500,12 @@
     .cost-box .cost-breakdown {
       color: var(--ink);
       display: block;
+    }
+
+    .photo-credit {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.35;
     }
 
     .card-actions {
@@ -771,7 +777,7 @@
 
     footer p {
       margin: 0;
-      max-width: 64ch;
+      max-width: 72ch;
     }
 
     /* Toast */
@@ -968,7 +974,7 @@
 
   <footer>
     <div class="wrap">
-      <p><strong>Alappuzha Smart Tour Guide</strong> — Informational cultural &amp; travel planning showcase for Kerala's "Venice of the East".</p>
+      <p><strong>Alappuzha Smart Tour Guide</strong> — Informational cultural &amp; travel planning showcase for Kerala's "Venice of the East". Destination photographs sourced from Wikimedia Commons under Creative Commons / Public Domain licenses; inline SVG artwork serves as an automatic fallback.</p>
       <p>Verify local monument timings, temple dress codes, and weather advisories prior to travel.</p>
     </div>
   </footer>
@@ -979,11 +985,16 @@
     (function () {
       "use strict";
 
+      /* Wikimedia Commons Special:FilePath URLs for verified Commons files,
+         with automatic SVG illustration fallback on load error. */
       const DESTINATIONS = [
         {
           id: "backwaters-houseboats",
           name: "Alappuzha Backwaters & Houseboats",
           category: "Backwaters",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Houseboat_in_backwaters_of_Kerala.JPG?width=900",
+          attribution: "Wikimedia Commons (Houseboat in backwaters of Kerala.JPG)",
+          license: "CC BY / Open Commons",
           description: "Cruise through palm-fringed canals, Vembanad Lake expanses, and village waterways aboard traditional wooden kettuvallams or shikara boats.",
           highlights: [
             "Iconic kettuvallam houseboat & shikara canal cruises",
@@ -1004,6 +1015,9 @@
           id: "beach-lighthouse",
           name: "Alappuzha Beach & Lighthouse",
           category: "Beaches",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Alappuzha_Beach_Light_House.jpg?width=900",
+          attribution: "Photo by Rahul Suresh (Alappuzha Beach Light House.jpg)",
+          license: "CC BY-SA 4.0",
           description: "A lively Arabian Sea shoreline featuring the historic 19th-century sea pier remains and the red-and-white 1862 Alappuzha Lighthouse.",
           highlights: [
             "137-year-old coastal sea pier & sunset promenade",
@@ -1023,6 +1037,9 @@
           id: "marari-beach",
           name: "Marari Beach",
           category: "Beaches",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Shoreline_at_Marari_beach.JPG?width=900",
+          attribution: "Photo by Mahendra M (Shoreline at Marari beach.JPG)",
+          license: "CC BY-SA 3.0",
           description: "A tranquil, palm-lined fishing village beach in Mararikulam offering uncrowded golden sands and serene Arabian Sea sunsets.",
           highlights: [
             "Peaceful, uncrowded shoreline ideal for evening walks",
@@ -1042,6 +1059,9 @@
           id: "krishnapuram-palace",
           name: "Krishnapuram Palace",
           category: "Heritage & Temples",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Krishnapuram_palace_rear_view.jpg?width=900",
+          attribution: "Photo by Vijay Shankar (Krishnapuram palace rear view.jpg)",
+          license: "Public Domain Mark",
           description: "An 18th-century Travancore architectural gem in Kayamkulam renowned for its gabled roofs, narrow corridors, and the monumental Gajendra Moksham mural.",
           highlights: [
             "Largest single-panel mural in Kerala (Gajendra Moksham)",
@@ -1060,6 +1080,9 @@
           id: "kuttanad-paddy",
           name: "Kuttanad Paddy Fields",
           category: "Nature",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Kuttanad_,kerala.jpg?width=900",
+          attribution: "Photo by Reshma.k.k (Kuttanad ,kerala.jpg)",
+          license: "CC BY-SA 4.0",
           description: "Known as the 'Rice Bowl of Kerala', Kuttanad is one of the few places globally where lush emerald farming thrives 1.2 to 3 meters below sea level.",
           highlights: [
             "Vast below-sea-level paddy fields protected by earthen bunds",
@@ -1079,6 +1102,9 @@
           id: "pathiramanal-island",
           name: "Pathiramanal Island",
           category: "Nature",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Pathiramanal_Island_in_Vembanad_lake.jpg?width=900",
+          attribution: "Photo by Rajkrishnan R (Pathiramanal Island in Vembanad lake.jpg)",
+          license: "CC BY-SA 4.0",
           description: "A lush 10-acre uninhabited island nestled in Vembanad Lake, serving as a tranquil sanctuary for hundreds of resident and migratory birds.",
           highlights: [
             "Spot pintail ducks, cormorants, egrets, and kingfishers",
@@ -1098,6 +1124,9 @@
           id: "ambalapuzha-temple",
           name: "Ambalapuzha Sri Krishna Temple",
           category: "Heritage & Temples",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Ambalappuzha_Sree_Krishna_Temple_01.jpg?width=900",
+          attribution: "Photo by Vijayanrajapuram (Ambalappuzha Sree Krishna Temple 01.jpg)",
+          license: "CC BY-SA 4.0",
           description: "A revered 15th–17th century Kerala temple celebrated for its traditional architecture, Ottanthullal art heritage, and famous sweet milk pudding (Palpayasam).",
           highlights: [
             "Historic Chempakassery-era temple architecture & murals",
@@ -1117,6 +1146,9 @@
           id: "arthunkal-basilica",
           name: "St. Andrew's Basilica, Arthunkal",
           category: "Heritage & Temples",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arthunkal_old_Church.jpg?width=900",
+          attribution: "Photo by Prince Mathew Kallupurakkan (Arthunkal old Church.jpg)",
+          license: "CC BY-SA 3.0",
           description: "One of the oldest and most prominent coastal churches in Kerala, originally established in the 16th century and famous for its annual January feast.",
           highlights: [
             "Historic coastal sanctuary near Arthunkal Beach",
@@ -1141,7 +1173,6 @@
         query: "",
         sort: "featured",
         travelers: 2,
-        // Map of destinationId -> selected option index
         selected: {
           "backwaters-houseboats": 1,
           "beach-lighthouse": 1
@@ -1164,7 +1195,7 @@
         toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
       }
 
-      /* Custom thematic SVG illustrations per category so zero external image URLs ever break */
+      /* Clean SVG fallback illustration when external image fails to load */
       function renderIllustration(category, idx) {
         const palettes = {
           "Backwaters": ["#0F4C5C", "#52B788", "#D8F3DC"],
@@ -1208,7 +1239,7 @@
         }
 
         return `
-          <svg viewBox="0 0 320 156" role="img" aria-label="${esc(category)} scenic illustration">
+          <svg viewBox="0 0 320 168" role="img" aria-label="${esc(category)} scenic fallback illustration">
             <defs>
               <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="${p[2]}"/>
@@ -1216,13 +1247,44 @@
                 <stop offset="100%" stop-color="${p[0]}"/>
               </linearGradient>
             </defs>
-            <rect width="320" height="156" fill="url(#${gradId})"/>
+            <rect width="320" height="168" fill="url(#${gradId})"/>
             <circle cx="${sunX}" cy="38" r="18" fill="#FFFBEB" opacity="0.85"/>
             ${motif}
-            <path d="M0 122 Q40 112 80 122 T160 122 T240 122 T320 122 L320 156 L0 156 Z" fill="${p[0]}" opacity="0.9"/>
+            <path d="M0 132 Q40 122 80 132 T160 132 T240 132 T320 132 L320 168 L0 168 Z" fill="${p[0]}" opacity="0.9"/>
           </svg>
         `;
       }
+
+      function renderCardMedia(dest, idx) {
+        if (!dest.imageUrl) {
+          return renderIllustration(dest.category, idx);
+        }
+        return `
+          <img
+            src="${esc(dest.imageUrl)}"
+            alt="${esc(dest.name)}"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            data-fallback-cat="${esc(dest.category)}"
+            data-fallback-idx="${idx}"
+          >
+        `;
+      }
+
+      /* Automatic fallback to SVG illustration if any Wikimedia Commons image fails to load */
+      document.addEventListener("error", (e) => {
+        const img = e.target;
+        if (img && img.tagName === "IMG" && img.hasAttribute("data-fallback-cat")) {
+          const cat = img.getAttribute("data-fallback-cat");
+          const idx = Number(img.getAttribute("data-fallback-idx")) || 0;
+          const temp = document.createElement("div");
+          temp.innerHTML = renderIllustration(cat, idx);
+          const svg = temp.firstElementChild;
+          if (svg && img.parentNode) {
+            img.replaceWith(svg);
+          }
+        }
+      }, true);
 
       function renderCategoryPills() {
         const container = $("#categoryPills");
@@ -1261,7 +1323,7 @@
           grid.innerHTML = `
             <div class="empty-itinerary" style="grid-column: 1 / -1; padding: 32px;">
               <strong>No destinations matched your filter.</strong><br>
-              Try clearing the search box or switching the category back to <em>All</em>.
+              Try clearing the search or switching the category back to <em>All</em>.
             </div>
           `;
           return;
@@ -1273,7 +1335,7 @@
           return `
             <article class="dest-card ${isSelected ? "selected" : ""}">
               <div class="card-media">
-                ${renderIllustration(d.category, globalIdx)}
+                ${renderCardMedia(d, globalIdx)}
                 <span class="cat-tag">${esc(d.category)}</span>
                 ${isSelected ? '<span class="selected-tag">In Itinerary</span>' : ""}
               </div>
@@ -1291,6 +1353,7 @@
                   <span class="cost-headline">Est. Cost: ${esc(d.costLabel)}</span>
                   <span class="cost-breakdown">${esc(d.costBreakdown)}</span>
                 </div>
+                <div class="photo-credit">Image: ${esc(d.attribution)} · ${esc(d.license)}</div>
                 <div class="card-actions">
                   <button type="button" class="btn-add ${isSelected ? "added" : ""}" data-toggle="${esc(d.id)}" aria-pressed="${isSelected}">
                     ${isSelected ? "✓ Added to Trip Plan" : "+ Add to Trip Budget"}
@@ -1305,7 +1368,6 @@
       function computeItemRange(dest, optionIdx) {
         const opt = dest.options[optionIdx] || dest.options[0];
         if (opt.perGroup) {
-          // Cabin/boat priced per 2 guests; scale cabins smoothly for larger groups
           const units = Math.max(1, Math.ceil(state.travelers / 2));
           return { min: opt.min * units, max: opt.max * units, note: `${units} cabin(s)` };
         }
