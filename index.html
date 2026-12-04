@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0F4C5C">
-  <meta name="description" content="Plan your Alappuzha trip with curated spots, stay options, budget estimator, and day-by-day itineraries.">
-  <meta property="og:title" content="Alappuzha Smart Tour Guide">
-  <meta property="og:description" content="Explore backwaters, beaches, heritage stops, stays, and trip budgets for Alappuzha.">
+  <meta name="description" content="Explore historic landmarks, backwaters, beaches, and cultural spots of Alappuzha with itineraries and saved places.">
+  <meta property="og:title" content="Alappuzha Historic & Tourist Guide">
+  <meta property="og:description" content="Informational showcase of historic places, backwaters, beaches, itineraries, and visitor notes in Alappuzha.">
   <meta property="og:type" content="website">
-  <link id="pwa-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alappuzha%20Smart%20Tour%20Guide%22%2C%22short_name%22%3A%22Alleppey%20Guide%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FAF7F2%22%2C%22theme_color%22%3A%22%230F4C5C%22%7D">
-  <title>Alappuzha Smart Tour Guide</title>
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alappuzha%20Historic%20%26%20Tourist%20Guide%22%2C%22short_name%22%3A%22Alappuzha%20Guide%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FAF7F2%22%2C%22theme_color%22%3A%22%230F4C5C%22%7D">
+  <title>Alappuzha Historic &amp; Tourist Guide</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
   <style>
     :root{
@@ -29,24 +29,26 @@
     html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px)}
     body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',Inter,system-ui,sans-serif;overflow-x:clip}
     h1,h2,h3{line-height:1.15;margin:0}
-    button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
+    button,input,select{font:inherit;color:inherit;max-width:100%}
     :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     .wrap{max-width:1120px;margin:auto;padding:0 20px}
     section{padding:60px 0}
     h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--teal);margin-bottom:6px}
-    .sub{color:var(--mut);margin:0 0 24px;max-width:60ch}
+    .sub{color:var(--mut);margin:0 0 24px;max-width:62ch}
+
     nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
     nav.top .wrap{display:flex;align-items:center;gap:14px;height:var(--nav-h)}
     .logo{font-weight:800;color:var(--teal);display:flex;gap:8px;align-items:center;text-decoration:none;white-space:nowrap}
     nav.top .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
     nav.top .links::-webkit-scrollbar{display:none}
     nav.top a.l{padding:6px 12px;border-radius:99px;text-decoration:none;color:var(--ink);font-size:.9rem;white-space:nowrap}
+
     .bnav{display:none}
     @media(max-width:768px){
       body{padding-bottom:calc(var(--bnav-h) + env(safe-area-inset-bottom,0px))}
       nav.top .links,#bagBtn.desktop-bag{display:none}
       .bnav{
-        display:grid;grid-template-columns:repeat(5,1fr);
+        display:grid;grid-template-columns:repeat(4,1fr);
         position:fixed;left:0;right:0;bottom:0;z-index:30;
         height:calc(var(--bnav-h) + env(safe-area-inset-bottom,0px));
         padding-bottom:env(safe-area-inset-bottom,0px);
@@ -56,54 +58,47 @@
       .bnav a,.bnav button{
         background:none;border:0;text-decoration:none;color:var(--mut);
         display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-        font-size:.72rem;font-weight:600;cursor:pointer;padding:6px 2px;
+        font-size:.74rem;font-weight:600;cursor:pointer;padding:6px 2px;
       }
       .bnav a.on,.bnav button.on{color:var(--teal)}
     }
+
     .btn{border:0;border-radius:99px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff;min-height:40px}
     .btn.alt{background:var(--terra);color:#1E293B}
     .btn.ghost{background:transparent;border:1.5px solid var(--teal);color:var(--teal)}
     .btn:hover{filter:brightness(1.08)}
+
     .hero{background:linear-gradient(170deg,#0F4C5C 0%,#2D6A4F 100%);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
     .hero svg.bg{position:absolute;inset:auto 0 0 0;width:100%;height:140px;opacity:.35;pointer-events:none}
-    .hero h1{font-size:clamp(2.1rem,6vw,3.8rem);font-weight:800;max-width:14ch;letter-spacing:-.02em}
-    .hero p{max-width:52ch;font-size:1.05rem;opacity:.92}
-    .finder{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;background:var(--card);color:var(--ink);padding:16px;border-radius:var(--r);margin-top:24px;box-shadow:0 14px 40px #0004}
+    .hero h1{font-size:clamp(2.1rem,6vw,3.8rem);font-weight:800;max-width:15ch;letter-spacing:-.02em}
+    .hero p{max-width:54ch;font-size:1.05rem;opacity:.92}
+    .finder{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;background:var(--card);color:var(--ink);padding:16px;border-radius:var(--r);margin-top:24px;box-shadow:0 14px 40px #0004}
     label{display:grid;gap:4px;font-size:.82rem;color:var(--mut);font-weight:600}
-    select,input,textarea{padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:42px}
+    select,input{padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:42px}
     .strip{position:relative;display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:16px;font-size:.88rem;align-items:center}
     .strip b{color:#FCD9A8}
     #installBtn[hidden]{display:none}
+
     .pills{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-bottom:14px;padding-bottom:4px;scrollbar-width:none}
     .pills::-webkit-scrollbar{display:none}
     .pill{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;cursor:pointer;white-space:nowrap;min-height:38px}
     .pill[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
     .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
     .bar input{flex:1;min-width:200px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
     .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
     .card.fit{border-color:var(--gold);box-shadow:0 0 0 2px #D9770633}
     .card svg{display:block;width:100%;height:130px}
     .cb{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
-    .cb h3{font-size:1.05rem}
+    .cb h3{font-size:1.06rem}
     .badge{display:inline-block;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:99px;background:#2D6A4F22;color:var(--em);margin:0 4px 4px 0}
     .badge.g{background:#D9770622;color:var(--gold)}
     .meta{font-size:.84rem;color:var(--mut)}
     .cb ul{margin:0;padding-left:18px;font-size:.88rem}
     .acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap;padding-top:6px}
     .acts .btn{padding:8px 14px;font-size:.85rem}
-    .est,.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-    @media(max-width:800px){.est,.two{grid-template-columns:1fr}}
-    .two{margin-top:28px}
-    .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-    .ctl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .ctl .full{grid-column:1/-1}
-    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
-    .row.t{font-weight:800;font-size:1.25rem;color:var(--teal);border:0}
-    .stack{display:flex;height:22px;border-radius:99px;overflow:hidden;margin:14px 0 8px}
-    .stack i{display:block;transition:width .3s}
-    .leg{display:flex;gap:14px;font-size:.8rem;flex-wrap:wrap}
-    .leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--c)}
+
     .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
     .tab{border:1.5px solid var(--teal);background:transparent;color:var(--teal);padding:8px 16px;border-radius:12px;cursor:pointer;font-weight:600;min-height:40px}
     .tab[aria-selected=true]{background:var(--teal);color:#fff}
@@ -113,148 +108,162 @@
     .slot{position:relative;margin-bottom:14px}
     .slot::before{content:"";position:absolute;left:-26px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--terra)}
     .slot b{color:var(--teal)}.slot small{display:block;color:var(--mut)}
-    table{width:100%;border-collapse:collapse;font-size:.92rem}
-    td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+    @media(max-width:800px){.two{grid-template-columns:1fr}}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+    .panel ul{margin:10px 0 0;padding-left:18px}
+    .panel li{margin-bottom:8px}
     details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
     summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mut)}
+
     .ov{position:fixed;inset:0;background:#0009;z-index:50;display:grid;place-items:center;padding:16px}
     .ov[hidden]{display:none}.ov.side{place-items:stretch end;padding:0}
     .modal{background:var(--card);border-radius:var(--r);max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:24px;position:relative}
     .side .modal{border-radius:0;max-width:400px;max-height:none;height:100%}
     .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.6rem;cursor:pointer;min-width:36px;min-height:36px}
-    .sum{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--teal);border-radius:12px;padding:14px;font-size:.9rem}
-    .err{color:#b91c1c;font-size:.82rem}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
     .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:90}
     @media(max-width:768px){.toast{bottom:calc(var(--bnav-h) + 14px + env(safe-area-inset-bottom,0px))}}
     .toast[hidden]{display:none}
+
     footer{padding:32px 0;text-align:center;color:var(--mut);font-size:.84rem;border-top:1px solid var(--line)}
     footer p{margin:6px auto;max-width:68ch}
+
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
     @media print{nav,.bnav,.hero,section,footer,.btn,.x{display:none!important}.ov{position:static;background:none;display:block!important}.modal{max-width:none}}
   </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 18q5-5 11 0t11 0v6H2z" fill="#2D6A4F"/><path d="M4 14l9-4 9 4z" fill="#E07A5F"/><path d="M13 3v7" stroke="#D97706" stroke-width="2"/></svg>Alleppey Guide</a>
-  <div class="links" id="links"><a class="l" href="#attractions">Places</a><a class="l" href="#estimator">Budget</a><a class="l" href="#stays">Stays</a><a class="l" href="#itinerary">Itinerary</a><a class="l" href="#playbook">Tips</a></div>
-  <button type="button" class="btn alt desktop-bag" id="bagBtn" aria-label="Open My Trip Bag">Saved Spots (<span id="bagN">0</span>)</button>
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 18q5-5 11 0t11 0v6H2z" fill="#2D6A4F"/><path d="M4 14l9-4 9 4z" fill="#E07A5F"/><path d="M13 3v7" stroke="#D97706" stroke-width="2"/></svg>Alappuzha Guide</a>
+  <div class="links" id="links">
+    <a class="l" href="#destinations">Destinations</a>
+    <a class="l" href="#itinerary">Itineraries</a>
+    <a class="l" href="#history-notes">History &amp; Notes</a>
+  </div>
+  <button type="button" class="btn alt desktop-bag" id="bagBtn" aria-label="Open Saved Places">Saved Places (<span id="bagN">0</span>)</button>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <h1>Venice of the East, planned in a minute</h1>
-  <p>Pick your days, mood and budget. We tune the places, stays, cost estimate and itinerary around it.</p>
-  <div class="finder" role="group" aria-label="Quick Trip Finder">
-    <label>Duration<select id="fD"><option value="1">1 Day</option><option value="2" selected>2 Days</option><option value="3">3 Days</option></select></label>
-    <label>Vibe<select id="fV"><option value="backwaters">Relaxed Backwaters</option><option value="beach">Beach &amp; Sunset</option><option value="culture">Culture &amp; Heritage</option></select></label>
-    <label>Budget Tier<select id="fB"><option value="budget">Backpacker</option><option value="mid" selected>Comfort</option><option value="lux">Luxury</option></select></label>
-    <button type="button" class="btn alt" id="go" style="align-self:end">Explore My Plan</button>
+  <h1>Historic landmarks &amp; destinations of Alappuzha</h1>
+  <p>An informational guide to heritage sites, backwater landscapes, coastal stretches, and sample sightseeing routes—with no bookings, inquiries, or price quotes.</p>
+  <div class="finder" role="group" aria-label="Destination Focus Finder">
+    <label>Suggested Route Length
+      <select id="fD">
+        <option value="1">1-Day Route</option>
+        <option value="2" selected>2-Day Route</option>
+        <option value="3">3-Day Route</option>
+      </select>
+    </label>
+    <label>Theme
+      <select id="fV">
+        <option value="backwaters">Backwaters &amp; Nature</option>
+        <option value="beach">Coastal &amp; Sunset</option>
+        <option value="culture">Historic &amp; Cultural</option>
+      </select>
+    </label>
+    <button type="button" class="btn alt" id="go" style="align-self:end">Highlight Destinations</button>
   </div>
   <div class="strip">
-    <span><b>Offline-ready:</b> Browser cache active</span>
-    <span><b>Private:</b> Saved locally in your browser</span>
+    <span><b>Informational only:</b> No bookings or payments</span>
+    <span><b>Local storage:</b> Saved places stay in your browser</span>
     <button type="button" class="btn ghost" id="installBtn" style="color:#fff;border-color:#fff;padding:6px 14px;min-height:34px" hidden>Install App</button>
   </div>
 </div>
 <svg class="bg" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70q150-50 300 0t300 0 300 0 300 0v70H0z" fill="#FAF7F2"/><path d="M0 100q150-40 300 0t300 0 300 0 300 0v40H0z" fill="#FAF7F2" opacity=".6"/></svg></header>
 
 <main>
-  <section id="attractions"><div class="wrap">
-    <h2>Top places</h2><p class="sub">Eight spots worth your time. Cards marked “Fits your vibe” match your Quick Trip Finder choice.</p>
+  <section id="destinations"><div class="wrap">
+    <h2>Historic &amp; tourist destinations</h2>
+    <p class="sub">Explore notable places across Alappuzha. Cards marked “Matches theme” highlight spots aligned with your selected theme.</p>
     <div class="pills" id="catPills" role="group" aria-label="Category filter"></div>
-    <div class="bar"><input id="q" type="search" placeholder="Search places or highlights" aria-label="Search places"><select id="sort" aria-label="Sort"><option value="pop">Sort: Popularity</option><option value="cost">Sort: Entry cost low to high</option></select></div>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search places, eras, or highlights" aria-label="Search destinations">
+      <select id="sort" aria-label="Sort">
+        <option value="pop">Sort: Featured order</option>
+        <option value="name">Sort: Name (A–Z)</option>
+      </select>
+    </div>
     <div class="grid" id="aGrid"></div>
   </div></section>
 
-  <section id="estimator" style="background:color-mix(in srgb,var(--em) 7%,var(--bg))"><div class="wrap">
-    <h2>Cost and budget estimator</h2><p class="sub">Indicative rates from sample data. Nights equal trip days; an overnight houseboat replaces one night of stay.</p>
-    <div class="est">
-      <div class="panel"><div class="ctl">
-        <label class="full">Trip duration: <b id="dV">2</b> days<input type="range" id="eD" min="1" max="7" value="2"></label>
-        <label>Adults<input type="number" id="eA" min="1" max="12" value="2"></label><label>Children<input type="number" id="eC" min="0" max="10" value="0"></label>
-        <label class="full">Boat experience<select id="eB"></select></label><label>Stay tier<select id="eS"></select></label><label>Local transport<select id="eT"></select></label>
-        <button type="button" class="btn ghost" id="eR">Reset Defaults</button><button type="button" class="btn" id="eI">Apply to Inquiry</button>
-      </div></div>
-      <div class="panel" aria-live="polite">
-        <div id="eOut"></div><div class="stack" id="eBar" role="img"></div>
-        <div class="leg"><span style="--c:var(--teal)">Stay</span><span style="--c:var(--terra)">Boating</span><span style="--c:var(--gold)">Dining and transport</span></div>
+  <section id="itinerary" style="background:color-mix(in srgb,var(--em) 7%,var(--bg))"><div class="wrap">
+    <h2>Sample sightseeing routes</h2>
+    <p class="sub">General route outlines for planning sightseeing order. Starred tab matches your chosen route length.</p>
+    <div class="tabs" role="tablist" id="pTabs" aria-label="Route plans"></div>
+    <div id="pBody" role="tabpanel"></div>
+    <button type="button" class="btn" id="pCopy">Copy Route Outline</button>
+  </div></section>
+
+  <section id="history-notes"><div class="wrap">
+    <h2>Regional context &amp; visitor notes</h2>
+    <p class="sub">General historical background and practical visitor reminders for exploring the region.</p>
+    <div class="two">
+      <div class="panel">
+        <h3>Historical &amp; geographic context</h3>
+        <ul>
+          <li><b>Canal &amp; trade heritage:</b> Alappuzha developed around historic waterways, coastal trade links, and coir/maritime activity along the Malabar coast.</li>
+          <li><b>Kuttanad wetlands:</b> Low-lying deltaic farmland and interconnected canals shape traditional agriculture and village life across the region.</li>
+          <li><b>Architectural &amp; cultural landmarks:</b> Palaces, museums, and centuries-old shrines preserve regional art styles, murals, and local traditions.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Visitor guidelines</h3>
+        <div id="tips"></div>
       </div>
     </div>
-  </div></section>
-
-  <section id="stays"><div class="wrap">
-    <h2>Stays and houseboats</h2><p class="sub">Sample listings for planning. Stays matching your budget tier appear first.</p>
-    <div class="pills" id="sPills" role="group" aria-label="Stay filter"></div><div class="grid" id="sGrid"></div>
-  </div></section>
-
-  <section id="itinerary" style="background:color-mix(in srgb,var(--terra) 8%,var(--bg))"><div class="wrap">
-    <h2>Smart itinerary</h2><p class="sub">Starred plan matches your selected duration.</p>
-    <div class="tabs" role="tablist" id="pTabs" aria-label="Itinerary plans"></div><div id="pBody" role="tabpanel"></div><button type="button" class="btn" id="pCopy">Copy Itinerary</button>
-  </div></section>
-
-  <section id="playbook"><div class="wrap">
-    <h2>Traveler playbook</h2><p class="sub">Fares are benchmarks. Confirm the price before you ride.</p>
-    <div class="two"><div class="panel"><h3>Local transport cheat sheet</h3><table id="fare"></table></div><div><h3 style="margin-bottom:12px">Etiquette and safety</h3><div id="tips"></div></div></div>
   </div></section>
 </main>
 
 <div class="bnav" aria-label="Mobile navigation">
-  <a class="on" href="#attractions"><span>Places</span></a>
-  <a href="#estimator"><span>Budget</span></a>
-  <a href="#stays"><span>Stays</span></a>
-  <a href="#itinerary"><span>Plan</span></a>
-  <button type="button" id="mBagBtn" aria-label="Open My Trip Bag"><span>Saved (<span id="mBagN">0</span>)</span></button>
+  <a class="on" href="#destinations"><span>Places</span></a>
+  <a href="#itinerary"><span>Routes</span></a>
+  <a href="#history-notes"><span>Notes</span></a>
+  <button type="button" id="mBagBtn" aria-label="Open Saved Places"><span>Saved (<span id="mBagN">0</span>)</span></button>
 </div>
 
 <footer><div class="wrap">
-  <p>© 2026 Alappuzha Smart Tour Guide. Original planning interface and sample travel data.</p>
-  <p>Indicative fares, schedules, availability, and travel times are estimates only—verify locally before booking. External map links open third-party services not affiliated with this site.</p>
-  <p>Privacy notice: No accounts or tracking cookies are used; saved spots stay locally in your browser via <code>localStorage</code>.</p>
+  <p>© 2026 Alappuzha Historic &amp; Tourist Guide. Informational showcase only—no tour packages, bookings, or fee quotes are offered.</p>
+  <p>Visiting hours, access rules, and seasonal conditions can change; verify directly with official or local sources before visiting. External map links open third-party services not affiliated with this site.</p>
+  <p>Privacy notice: No user accounts, booking forms, or tracking cookies are used; saved places are stored locally in your browser via <code>localStorage</code>.</p>
 </div></footer>
 
 <div class="ov" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><button type="button" class="x" data-close aria-label="Close dialog">×</button><div id="mb"></div></div></div>
-<div class="ov side" id="dv" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dt"><button type="button" class="x" data-close aria-label="Close trip bag">×</button><h2 id="dt">My Trip Bag</h2><div id="bagBody"></div></div></div>
+<div class="ov side" id="dv" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dt"><button type="button" class="x" data-close aria-label="Close saved places">×</button><h2 id="dt">Saved Places</h2><div id="bagBody"></div></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
 const APP_DATA={
-  attractions:[
-    {id:'a1',name:'Alappuzha Beach & Pier',cat:'Beaches',time:'Evening',cost:0,dur:'2 hrs',pop:90,hl:['Old sea pier view','Evening breeze and snacks','Lighthouse nearby'],tip:'Visit late afternoon for cooler weather and swim only near lifeguards.'},
-    {id:'a2',name:'Kuttanad Paddy Backwaters',cat:'Backwaters',time:'Morning',cost:600,dur:'3 hrs',pop:95,hl:['Low-lying paddy fields','Narrow canal canoe rides','Local homestyle meals'],tip:'Morning rides usually have calmer water and pleasant temperatures.'},
-    {id:'a3',name:'Marari Beach',cat:'Beaches',time:'Morning',cost:0,dur:'3 hrs',pop:80,hl:['Palm-fringed shoreline','Coastal village pace','Nearby stays'],tip:'Watch for strong currents during monsoon and obey local safety flags.'},
-    {id:'a4',name:'Punnamada Lake Area',cat:'Backwaters',time:'Afternoon',cost:500,dur:'2 hrs',pop:85,hl:['Wide backwater stretches','Boat boarding points','Sunset views'],tip:'Confirm your exact boat jetty in advance to avoid mix-ups.'},
-    {id:'a5',name:'Pathiramanal Island',cat:'Nature',time:'Morning',cost:800,dur:'4 hrs',pop:70,hl:['Birdwatching spot','Boat crossing on Vembanad','Greenery and quiet trails'],tip:'Boats operate from nearby jetties; bring drinking water and sun protection.'},
-    {id:'a6',name:'Krishnapuram Palace',cat:'Heritage',time:'Morning',cost:20,dur:'1.5 hrs',pop:60,hl:['Traditional Kerala architecture','Murals and courtyard layout','Museum exhibits'],tip:'Check weekly closing days and opening hours before setting out.'},
-    {id:'a7',name:'Ambalapuzha Sri Krishna Temple',cat:'Heritage',time:'Evening',cost:0,dur:'1 hr',pop:75,hl:['Classic temple complex','Evening lamp atmosphere','Traditional sweet offering'],tip:'Follow modest dress norms, leave footwear outside, and check camera rules.'},
-    {id:'a8',name:'Revi Karunakaran Museum',cat:'Heritage',time:'Afternoon',cost:100,dur:'1.5 hrs',pop:55,hl:['Curated art and collectibles','Indoor gallery space','Midday break option'],tip:'Admission fees are estimates; confirm current ticket rates on arrival.'},
-    {id: 'a9', name: 'Mannarasala Sree Nagaraja Temple',  cat: 'Heritage',  time: 'Morning',  cost: 0,  dur: '1.5 hrs',  pop: 72,  hl: ['Sacred grove setting', 'Traditional Kerala architecture', 'Quiet morning visit'],  tip: 'Check temple darshan timings before heading out and follow modest dress rules.'},],
-  stays:[
-    {id:'s1',name:'Kettuvallam Classic Houseboat',type:'Houseboats',tier:'mid',rate:9000,loc:'Finishing Point',am:['Onboard cook','Upper deck','Night AC'],rating:4.5,tags:['1-Bedroom Private','Upper Deck']},
-    {id:'s2',name:'Premium Upper-Deck Houseboat',type:'Houseboats',tier:'lux',rate:16000,loc:'Punnamada',am:['Extended AC','Lounge area','Fresh meals'],rating:4.8,tags:['2-Bedroom Private','Upper Deck']},
-    {id:'s3',name:'Paddy View Backwater Resort',type:'Backwater Resorts',tier:'mid',rate:4800,loc:'Muhamma',am:['Pool','Breakfast','Canoe access'],rating:4.4,tags:['Lakeside']},
-    {id:'s4',name:'Kainakary Villa Retreat',type:'Backwater Resorts',tier:'lux',rate:13500,loc:'Kainakary',am:['Private deck','Spa space','Traditional dining'],rating:4.7,tags:['Villa']},
-    {id:'s5',name:'Marari Sands Cottage',type:'Beach Homestays',tier:'mid',rate:3200,loc:'Mararikulam',am:['Walk to beach','Home meals','Wi-Fi'],rating:4.3,tags:['Beachside']},
-    {id:'s6',name:'Town Budget Homestay',type:'Beach Homestays',tier:'budget',rate:1500,loc:'Near Alappuzha Beach',am:['Fan or AC room','Breakfast','Two-wheeler rental'],rating:4.1,tags:['Family-run']}],
-  stayTiers:{budget:{n:'Budget Homestay',rate:1500},mid:{n:'Mid-Range Resort',rate:4800},lux:{n:'Luxury Backwater Villa',rate:13500}},
-  boats:{none:{n:'None',rate:0,per:'boat'},shared:{n:'Shared Shikara',rate:400,per:'pp'},motor:{n:'Private Motor Boat',rate:2500,per:'boat'},day:{n:'Day-Cruise Houseboat',rate:6500,per:'boat'},night:{n:'Overnight Deluxe Houseboat',rate:11000,per:'boat'}},
-  transport:{auto:{n:'Auto/Bus',rate:250,per:'pp'},scooter:{n:'Rented Scooter',rate:450,per:'pp'},cab:{n:'Private Cab',rate:2200,per:'boat'}},
-  foodPerDay:650,
-  fares:[['Public ferry (water bus)','₹10–₹30'],['Auto-rickshaw, short hop','₹50–₹150'],['Shared shikara, per person','₹300–₹500'],['Private shikara, per hour','₹600–₹1,000'],['Kochi Airport (COK) to Alappuzha, cab','₹3,000–₹4,000']],
-  tips:[['Houseboat AC hours','Standard packages often limit AC to night hours; confirm 24-hour AC terms and cruise timings before paying.'],['Life jackets','Use properly fitted life jackets on small boats and canoes, and check child sizes when traveling with kids.'],['Beach safety','Coastal currents can strengthen during rough weather or monsoon. Stay near designated areas and heed warnings.'],['Temple etiquette','Dress modestly, remove footwear before entering, and respect photography restrictions inside shrines.'],['Responsible travel','Carry a reusable water bottle and avoid single-use plastics around canals and beaches.']],
+  places:[
+    {id:'p1',name:'Alappuzha Beach & Sea Pier',cat:'Beaches',time:'Late afternoon',era:'Colonial & coastal heritage',hl:['Historic sea pier structure','Coastal promenade and lighthouse area','Evening sea breeze'],note:'Check local safety advisories near the shoreline and pier surroundings.'},
+    {id:'p2',name:'Kuttanad Paddy Backwaters',cat:'Backwaters',time:'Morning',era:'Deltaic wetland landscape',hl:['Low-lying paddy fields and bunds','Network of rural canals','Traditional wetland setting'],note:'Morning hours generally offer calmer weather and clear views of the canals.'},
+    {id:'p3',name:'Marari Beach',cat:'Beaches',time:'Morning or late afternoon',era:'Coastal village stretch',hl:['Palm-lined shoreline','Traditional fishing activity','Quiet coastal atmosphere'],note:'Coastal currents vary by season; stay mindful of weather and surf conditions.'},
+    {id:'p4',name:'Punnamada Lake Area',cat:'Backwaters',time:'Afternoon',era:'Historic lakefront & regatta venue',hl:['Wide backwater expanse','Known for traditional boat race heritage','Sunset views across the water'],note:'Verify exact access points and local schedules in advance.'},
+    {id:'p5',name:'Pathiramanal Island',cat:'Nature',time:'Morning',era:'Vembanad lake island',hl:['Small island surrounded by Vembanad Lake','Birdwatching habitat','Dense greenery and quiet trails'],note:'Carry drinking water and sun protection, and follow island conservation rules.'},
+    {id:'p6',name:'Krishnapuram Palace',cat:'Heritage',time:'Morning',era:'18th-century Travancore heritage',hl:['Traditional Kerala palace architecture','Gajendra Moksham mural panel','Curated historical exhibits'],note:'Confirm opening days and museum timings before planning your visit.'},
+    {id:'p7',name:'Ambalapuzha Sri Krishna Temple',cat:'Heritage',time:'Evening',era:'Historic temple landmark',hl:['Classic Kerala temple architecture','Traditional evening lamp lighting','Longstanding cultural heritage'],note:'Observe modest attire, leave footwear outside, and follow temple photography rules.'},
+    {id:'p8',name:'Revi Karunakaran Museum',cat:'Heritage',time:'Afternoon',era:'Art & heritage collection',hl:['Ivory, porcelain, and decorative arts','Indoor heritage gallery','Quiet cultural stop'],note:'Check current visitor hours and gallery rules before arriving.'}]
+  ,
+  tips:[
+    ['Seasonal & weather awareness','Coastal and backwater conditions shift across summer, monsoon, and post-monsoon months. Check local weather advisories before heading out.'],
+    ['Water & shoreline safety','Exercise caution near deep canals, open water, and coastal surf—especially during rough weather or strong currents.'],
+    ['Heritage & shrine etiquette','Dress modestly at religious sites, remove footwear where required, and respect rules on photography and quiet spaces.'],
+    ['Responsible sightseeing','Keep waterways and beaches free of litter, carry a reusable bottle, and avoid disturbing wildlife or fragile habitats.']
+  ],
   plans:{
-    1:{n:'1-Day Express',d:[[['Morning','Punnamada shikara ride','Start around 8:00 AM'],['Afternoon','Ambalapuzha temple and lunch','~35 min by road'],['Evening','Alappuzha Beach and Pier','~30 min by road']]]},
-    2:{n:'2-Day Classic Backwater & Beach',d:[[['Morning','Kuttanad canal canoe ride','Start around 7:30 AM'],['Afternoon','Backwater boat cruise','~40 min transfer'],['Evening','Alappuzha Pier','~25 min']],[['Morning','Marari Beach','~45 min by road'],['Afternoon','Ambalapuzha temple area','~40 min'],['Evening','Sunset at Alappuzha Beach','~30 min']]]},
-    3:{n:'3-Day Deep Kuttanad & Heritage',d:[[['Morning','Kuttanad paddy canals by canoe','Start around 7:30 AM'],['Afternoon','Local lunch and canal break','~20 min'],['Evening','Punnamada lake sunset','~45 min']],[['Morning','Pathiramanal Island outing','~1 hr to Muhamma jetty'],['Afternoon','Lakeside resort lunch','~30 min by boat'],['Evening','Alappuzha Pier','~50 min']],[['Morning','Krishnapuram Palace','~1 hr by road'],['Afternoon','Revi Karunakaran Museum','~1 hr'],['Evening','Ambalapuzha temple and Marari Beach','~50 min']]]}}
+    1:{n:'1-Day Route',d:[[['Morning','Punnamada Lake Area','Start around 8:00 AM'],['Afternoon','Ambalapuzha Sri Krishna Temple & nearby heritage stop','Midday sightseeing block'],['Evening','Alappuzha Beach & Sea Pier','Late afternoon to sunset']]]},
+    2:{n:'2-Day Route',d:[[['Morning','Kuttanad Paddy Backwaters','Start around 7:30 AM'],['Afternoon','Punnamada Lake Area','Afternoon canal & lake sightseeing'],['Evening','Alappuzha Beach & Sea Pier','Evening coastal walk']],[['Morning','Marari Beach','Morning coastal visit'],['Afternoon','Krishnapuram Palace','Historic architecture & exhibits'],['Evening','Ambalapuzha Sri Krishna Temple','Evening visit']]]},
+    3:{n:'3-Day Route',d:[[['Morning','Kuttanad Paddy Backwaters','Morning wetland & canal views'],['Afternoon','Revi Karunakaran Museum','Indoor art & heritage stop'],['Evening','Punnamada Lake Area','Evening lakefront views']],[['Morning','Pathiramanal Island','Morning nature & birdwatching focus'],['Afternoon','Kuttanad & canal surroundings','Afternoon regional exploration'],['Evening','Alappuzha Beach & Sea Pier','Evening shoreline']],[['Morning','Krishnapuram Palace','Historic palace & museum'],['Afternoon','Ambalapuzha surroundings','Afternoon cultural stop'],['Evening','Marari Beach','Evening coastal view']]]}}
 };
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const D=APP_DATA,VIBE={backwaters:['Backwaters','Nature'],beach:['Beaches'],culture:['Heritage']};
-const S={days:2,vibe:'backwaters',budget:'mid',cat:'All',stay:'All',q:'',sort:'pop',plan:2,bag:{a:[],s:[]}};
-const E0={days:2,ad:2,ch:0,boat:'shared',stay:'mid',tr:'auto'};let E={...E0};
+const S={days:2,vibe:'backwaters',cat:'All',q:'',sort:'pop',plan:2,bag:[]};
 
-try{const b=JSON.parse(localStorage.getItem('alp-bag'));if(b&&Array.isArray(b.a)&&Array.isArray(b.s))S.bag=b}catch(e){}
-const saveBag=()=>{try{localStorage.setItem('alp-bag',JSON.stringify(S.bag))}catch(e){}};
+try{const b=JSON.parse(localStorage.getItem('alp-places'));if(Array.isArray(b))S.bag=b}catch(e){}
+const saveBag=()=>{try{localStorage.setItem('alp-places',JSON.stringify(S.bag))}catch(e){}};
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
 function copy(t){
   const ok=()=>toast('Copied to clipboard');
@@ -263,7 +272,7 @@ function copy(t){
 }
 
 let act=null,last=null;
-const foc=el=>$$('button,[href],input,select,textarea,summary',el).filter(e=>!e.disabled&&e.offsetParent!==null);
+const foc=el=>$$('button,[href],input,select,summary',el).filter(e=>!e.disabled&&e.offsetParent!==null);
 function openO(el){last=document.activeElement;el.hidden=false;act=el;document.body.style.overflow='hidden';(foc(el)[1]||foc(el)[0]||el).focus()}
 function closeO(){if(!act)return;act.hidden=true;act=null;document.body.style.overflow='';last&&last.focus&&last.focus()}
 document.addEventListener('keydown',e=>{
@@ -292,41 +301,13 @@ function pills(el,list,key,cb){
 
 function renderA(){
   const fits=VIBE[S.vibe];
-  let l=D.attractions.filter(a=>(S.cat==='All'||a.cat===S.cat)&&(a.name+a.hl.join(' ')+a.cat).toLowerCase().includes(S.q.toLowerCase()));
-  l.sort((a,b)=>S.sort==='cost'?a.cost-b.cost:(fits.includes(b.cat)-fits.includes(a.cat))||b.pop-a.pop);
-  $('#aGrid').innerHTML=l.map((a,i)=>{
-    const f=fits.includes(a.cat),on=S.bag.a.includes(a.id);
-    return `<article class="card ${f?'fit':''}">${art(a.cat,i)}<div class="cb"><div><span class="badge">${esc(a.cat)}</span>${f?'<span class="badge g">Fits your vibe</span>':''}</div><h3>${esc(a.name)}</h3><div class="meta">Best: ${esc(a.time)} · ${a.cost?inr(a.cost):'Free'} · ${esc(a.dur)}</div><ul>${a.hl.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><div class="acts"><button type="button" class="btn ${on?'':'alt'}" data-add="a:${a.id}" aria-pressed="${on}">${on?'Remove from Trip':'Add to Trip'}</button><button type="button" class="btn ghost" data-det="${a.id}">View Details &amp; Map Tips</button></div></div></article>`;
-  }).join('')||'<p>No places match. Clear the search or pick All.</p>';
+  let l=D.places.filter(p=>(S.cat==='All'||p.cat===S.cat)&&(p.name+p.era+p.hl.join(' ')+p.cat).toLowerCase().includes(S.q.toLowerCase()));
+  l.sort((a,b)=>S.sort==='name'?a.name.localeCompare(b.name):(fits.includes(b.cat)-fits.includes(a.cat)));
+  $('#aGrid').innerHTML=l.map((p,i)=>{
+    const f=fits.includes(p.cat),on=S.bag.includes(p.id);
+    return `<article class="card ${f?'fit':''}">${art(p.cat,i)}<div class="cb"><div><span class="badge">${esc(p.cat)}</span>${f?'<span class="badge g">Matches theme</span>':''}</div><h3>${esc(p.name)}</h3><div class="meta">Best time: ${esc(p.time)} · ${esc(p.era)}</div><ul>${p.hl.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><div class="acts"><button type="button" class="btn ${on?'':'alt'}" data-save="${p.id}" aria-pressed="${on}">${on?'Saved':'Save Place'}</button><button type="button" class="btn ghost" data-det="${p.id}">Overview &amp; Map</button></div></div></article>`;
+  }).join('')||'<p>No destinations match your filter. Clear the search or select All.</p>';
 }
-
-function renderS(){
-  let l=D.stays.filter(s=>S.stay==='All'||s.type===S.stay);
-  l.sort((a,b)=>(b.tier===S.budget)-(a.tier===S.budget)||b.rating-a.rating);
-  $('#sGrid').innerHTML=l.map((s,i)=>{
-    const on=S.bag.s.includes(s.id),m=s.tier===S.budget;
-    return `<article class="card ${m?'fit':''}">${art(s.type==='Houseboats'?'Backwaters':s.type==='Beach Homestays'?'Beaches':'Nature',i+20)}<div class="cb"><div><span class="badge">${esc(s.type)}</span>${m?'<span class="badge g">Matches your budget</span>':''}</div><h3>${esc(s.name)}</h3><div class="meta">${esc(s.loc)} · ★ ${s.rating} · <b>${inr(s.rate)}</b> per night</div><div>${[...s.tags,...s.am].map(t=>`<span class="badge">${esc(t)}</span>`).join('')}</div><div class="acts"><button type="button" class="btn" data-book="${s.id}">Book / Check Availability</button><button type="button" class="btn ${on?'':'ghost'}" data-add="s:${s.id}" aria-pressed="${on}">${on?'Saved':'Save'}</button></div></div></article>`;
-  }).join('');
-}
-
-function calc(){
-  const g=Math.max(1,E.ad+E.ch),f=E.ad+E.ch*.5,r=D.stayTiers[E.stay].rate*Math.max(1,Math.ceil(E.ad/2)),b=D.boats[E.boat],t=D.transport[E.tr];
-  const nights=E.boat==='night'?Math.max(0,E.days-1):E.days,stay=r*nights;
-  const boat=b.per==='pp'?b.rate*f:b.rate*(E.boat==='none'?0:Math.ceil(g/4));
-  const dt=D.foodPerDay*f*E.days+(t.per==='pp'?t.rate*E.ad:t.rate*Math.ceil(g/4))*E.days;
-  return{g,stay,boat,dt,tot:stay+boat+dt};
-}
-
-function renderE(){
-  const c=calc(),p=x=>c.tot?Math.round(x/c.tot*100):0;
-  $('#dV').textContent=E.days;
-  $('#eOut').innerHTML=`<div class="row"><span>Stay total</span><b>${inr(c.stay)}</b></div><div class="row"><span>Boating total</span><b>${inr(c.boat)}</b></div><div class="row"><span>Food &amp; local travel</span><b>${inr(c.dt)}</b></div><div class="row t"><span>Grand total</span><span>${inr(c.tot)}</span></div><div class="row"><span>Per person</span><b>${inr(c.tot/c.g)}</b></div><div class="row"><span>Per person per day</span><b>${inr(c.tot/c.g/E.days)}</b></div>`;
-  const a=p(c.stay),b=p(c.boat),d=Math.max(0,100-a-b);
-  $('#eBar').setAttribute('aria-label',`Stay ${a}%, boating ${b}%, dining and transport ${d}%`);
-  $('#eBar').innerHTML=`<i style="width:${a}%;background:var(--teal)"></i><i style="width:${b}%;background:var(--terra)"></i><i style="width:${d}%;background:var(--gold)"></i>`;
-}
-
-function syncE(){$('#eD').value=E.days;$('#eA').value=E.ad;$('#eC').value=E.ch;$('#eB').value=E.boat;$('#eS').value=E.stay;$('#eT').value=E.tr;renderE()}
 
 function renderP(){
   const tb=$('#pTabs');
@@ -339,83 +320,53 @@ $('#pTabs').addEventListener('keydown',e=>{if(!/Arrow/.test(e.key))return;const 
 $('#pCopy').onclick=()=>{const p=D.plans[S.plan];copy(p.n+'\n'+p.d.map((d,i)=>`\nDay ${i+1}\n`+d.map(s=>`- ${s[0]}: ${s[1]} (${s[2]})`).join('\n')).join(''))};
 
 function bagText(){
-  const A=D.attractions.filter(a=>S.bag.a.includes(a.id)),T=D.stays.filter(s=>S.bag.s.includes(s.id));
-  return `My Alappuzha Trip\nPlan: ${S.days} day(s), ${D.stayTiers[S.budget].n} tier\nPlaces: ${A.map(a=>a.name).join(', ')||'none yet'}\nStays: ${T.map(s=>s.name+' ('+inr(s.rate)+'/night)').join(', ')||'none yet'}\nEstimated cost: ${inr(calc().tot)}`;
+  const L=D.places.filter(p=>S.bag.includes(p.id));
+  return `Saved Alappuzha Destinations (${S.days}-Day Route)\nPlaces: ${L.map(p=>p.name).join(', ')||'none yet'}`;
 }
 
 function renderBag(){
-  const A=D.attractions.filter(a=>S.bag.a.includes(a.id)),T=D.stays.filter(s=>S.bag.s.includes(s.id)),n=A.length+T.length;
+  const L=D.places.filter(p=>S.bag.includes(p.id)),n=L.length;
   $('#bagN').textContent=n;$('#mBagN').textContent=n;
   $('#bagBody').innerHTML=n
-    ? `<h3>Places</h3>${A.map(a=>`<div class="row"><span>${esc(a.name)}</span><button type="button" class="pill" data-add="a:${a.id}" aria-label="Remove ${esc(a.name)}">Remove</button></div>`).join('')||'<p class="meta">None yet.</p>'}<h3 style="margin-top:16px">Stays</h3>${T.map(s=>`<div class="row"><span>${esc(s.name)}</span><button type="button" class="pill" data-add="s:${s.id}" aria-label="Remove ${esc(s.name)}">Remove</button></div>`).join('')||'<p class="meta">None yet.</p>'}<p><button type="button" class="btn" id="cTrip" style="margin-top:16px">Copy Trip Summary</button></p>`
-    : '<p>Your bag is empty. Use Add to Trip on any place or stay.</p>';
-  const c=$('#cTrip');if(c)c.onclick=()=>copy(bagText());
+    ? `${L.map(p=>`<div class="row"><span>${esc(p.name)}</span><button type="button" class="pill" data-save="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button></div>`).join('')}<p><button type="button" class="btn" id="cList" style="margin-top:16px">Copy Saved List</button></p>`
+    : '<p>No saved places yet. Use Save Place on any destination card.</p>';
+  const c=$('#cList');if(c)c.onclick=()=>copy(bagText());
 }
 
-function toggle(v){const[t,id]=v.split(':'),l=S.bag[t];if(!l)return;const i=l.indexOf(id);i<0?l.push(id):l.splice(i,1);saveBag();renderA();renderS();renderBag()}
-$('#bagBtn').onclick=()=>{renderBag();openO($('#dv'))};
-$('#mBagBtn').onclick=()=>{renderBag();openO($('#dv'))};
+function toggleSave(id){
+  const i=S.bag.indexOf(id);
+  i<0?S.bag.push(id):S.bag.splice(i,1);
+  saveBag();renderA();renderBag();
+}
 
 function details(id){
-  const a=D.attractions.find(x=>x.id===id);if(!a)return;
-  $('#mb').innerHTML=`<h2 id="mt">${esc(a.name)}</h2><p><span class="badge">${esc(a.cat)}</span> Best: ${esc(a.time)} · ${a.cost?inr(a.cost):'Free'} · ${esc(a.dur)}</p><ul>${a.hl.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><p><b>Map tip:</b> ${esc(a.tip)}</p><p><a href="https://www.google.com/maps/search/${encodeURIComponent(a.name+' Alappuzha')}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>`;
+  const p=D.places.find(x=>x.id===id);if(!p)return;
+  $('#mb').innerHTML=`<h2 id="mt">${esc(p.name)}</h2><p><span class="badge">${esc(p.cat)}</span> Best time: ${esc(p.time)} · ${esc(p.era)}</p><ul>${p.hl.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><p><b>Visitor note:</b> ${esc(p.note)}</p><p><a href="https://www.google.com/maps/search/${encodeURIComponent(p.name+' Alappuzha')}" target="_blank" rel="noopener noreferrer">Open location on Google Maps</a></p>`;
   openO($('#ov'));
-}
-
-const iso=d=>d.toISOString().slice(0,10);
-function inquiry(stayId){
-  const s=D.stays.find(x=>x.id===stayId),ci=new Date();ci.setDate(ci.getDate()+14);const co=new Date(ci);co.setDate(co.getDate()+Math.max(1,E.days));
-  const tierOpts=Object.entries(D.stayTiers).map(([k,v])=>`<option value="${k}" ${(s?s.tier:E.stay)===k?'selected':''}>${esc(v.n)}</option>`).join('');
-  $('#mb').innerHTML=`<h2 id="mt">${s?esc(s.name):'Booking inquiry'}</h2><form id="iq" novalidate style="display:grid;gap:12px"><div class="ctl"><label>Check-in<input type="date" name="ci" value="${iso(ci)}" min="${iso(new Date())}"></label><label>Check-out<input type="date" name="co" value="${iso(co)}"></label><label>Guests<input type="number" name="g" min="1" max="24" value="${E.ad+E.ch}"></label><label>Room / boat tier<select name="t">${tierOpts}</select></label></div><label>Special requests<textarea name="r" rows="3" placeholder="Meal preferences, sunset boat add-on"></textarea></label><label>Your name<input name="n" autocomplete="name"></label><div class="err" id="ie" role="alert"></div><button class="btn" type="submit">Send Inquiry</button></form>`;
-  openO($('#ov'));
-  $('#iq').onsubmit=e=>{
-    e.preventDefault();
-    const f=new FormData(e.target),ciV=f.get('ci'),coV=f.get('co'),g=+f.get('g'),n=(f.get('n')||'').trim(),er=[];
-    if(!ciV||!coV||coV<=ciV)er.push('Check-out must be after check-in.');
-    if(!(g>=1))er.push('Enter at least 1 guest.');
-    if(!n)er.push('Enter your name.');
-    if(er.length){$('#ie').textContent=er.join(' ');return}
-    const ref='ALP-'+new Date().getFullYear()+'-'+Math.floor(1000+Math.random()*9000);
-    const t=`Booking Inquiry ${ref}\nName: ${n}\nProperty: ${s?s.name:'Any matching '+D.stayTiers[f.get('t')].n}\nDates: ${ciV} to ${coV}\nGuests: ${g}\nTier: ${D.stayTiers[f.get('t')].n}\nRequests: ${f.get('r')||'None'}\nEstimated trip cost: ${inr(calc().tot)}\nStatus: Sample inquiry only. No booking made.`;
-    $('#mb').innerHTML=`<h2 id="mt">Inquiry summary</h2><div class="sum">${esc(t)}</div><p><button type="button" class="btn" id="cs">Copy Summary</button> <button type="button" class="btn ghost" onclick="window.print()">Print</button></p>`;
-    $('#cs').onclick=()=>copy(t);$('#cs').focus();
-  };
 }
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-add],[data-det],[data-book]');
+  const t=e.target.closest('[data-save],[data-det]');
   if(!t)return;
-  if(t.dataset.add)toggle(t.dataset.add);
+  if(t.dataset.save)toggleSave(t.dataset.save);
   else if(t.dataset.det)details(t.dataset.det);
-  else inquiry(t.dataset.book);
 });
 
+$('#bagBtn').onclick=()=>{renderBag();openO($('#dv'))};
+$('#mBagBtn').onclick=()=>{renderBag();openO($('#dv'))};
+
 function apply(scroll){
-  S.days=+$('#fD').value;S.vibe=$('#fV').value;S.budget=$('#fB').value;S.plan=S.days;
-  E.days=S.days;E.stay=S.budget;syncE();renderA();renderS();renderP();
-  if(scroll)$('#attractions').scrollIntoView();
+  S.days=+$('#fD').value;S.vibe=$('#fV').value;S.plan=S.days;
+  renderA();renderP();
+  if(scroll)$('#destinations').scrollIntoView();
 }
 
-['#fD','#fV','#fB'].forEach(s=>$(s).onchange=()=>apply(false));
+['#fD','#fV'].forEach(s=>$(s).onchange=()=>apply(false));
 $('#go').onclick=()=>apply(true);
 $('#q').oninput=e=>{S.q=e.target.value;renderA()};
 $('#sort').onchange=e=>{S.sort=e.target.value;renderA()};
 
-const opts=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
-$('#eB').innerHTML=opts(D.boats);$('#eS').innerHTML=opts(D.stayTiers);$('#eT').innerHTML=opts(D.transport);
-$('#eD').oninput=e=>{E.days=+e.target.value;renderE()};
-$('#eA').oninput=e=>{E.ad=Math.max(1,+e.target.value||1);renderE()};
-$('#eC').oninput=e=>{E.ch=Math.max(0,+e.target.value||0);renderE()};
-$('#eB').onchange=e=>{E.boat=e.target.value;renderE()};
-$('#eS').onchange=e=>{E.stay=e.target.value;renderE()};
-$('#eT').onchange=e=>{E.tr=e.target.value;renderE()};
-$('#eR').onclick=()=>{E={...E0};syncE();toast('Defaults restored')};
-$('#eI').onclick=()=>inquiry(null);
-
 pills($('#catPills'),['All','Backwaters','Beaches','Heritage','Nature'],'cat',renderA);
-pills($('#sPills'),['All','Houseboats','Backwater Resorts','Beach Homestays'],'stay',renderS);
-
-$('#fare').innerHTML='<thead><tr><th>Mode</th><th>Indicative fare</th></tr></thead><tbody>'+D.fares.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')+'</tbody>';
 $('#tips').innerHTML=D.tips.map(t=>`<details><summary>${esc(t[0])}</summary><p>${esc(t[1])}</p></details>`).join('');
 
 let deferredPrompt=null;
@@ -423,12 +374,12 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPro
 $('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('#installBtn').hidden=true};
 
 if('serviceWorker'&&location.protocol.startsWith('http')){
-  const swCode=`self.addEventListener('install',e=>{e.waitUntil(caches.open('alleppey-v1').then(c=>c.addAll(['./'])));self.skipWaiting()});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('./'))))})`;
+  const swCode=`self.addEventListener('install',e=>{e.waitUntil(caches.open('alleppey-showcase-v1').then(c=>c.addAll(['./'])));self.skipWaiting()});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('./'))))})`;
   const swUrl=URL.createObjectURL(new Blob([swCode],{type:'application/javascript'}));
   window.addEventListener('load',()=>{navigator.serviceWorker.register(swUrl).catch(()=>{})});
 }
 
-syncE();renderA();renderS();renderP();renderBag();
+renderA();renderP();renderBag();
 </script>
 </body>
 </html>
