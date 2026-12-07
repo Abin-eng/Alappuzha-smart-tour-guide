@@ -826,7 +826,220 @@
         padding: 40px 0 60px;
       }
     }
+  
+    .map-section {
+      margin: 2.5rem auto;
+      max-width: 1100px;
+      padding: 0 1rem;
+    }
+    .map-section .section-header {
+      margin-bottom: 1rem;
+    }
+    .map-section h2 {
+      color: var(--primary, #0F4C5C);
+      font-size: 1.5rem;
+      margin: 0 0 0.35rem;
+    }
+    .leaflet-popup-content {
+      margin: 10px 12px;
+      min-width: 180px;
+      max-width: 260px;
+      font-size: 0.9rem;
+    }
+    .leaflet-popup-content img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+    .leaflet-popup-content strong {
+      display: block;
+      color: #0F4C5C;
+      margin-bottom: 4px;
+    }
+    .map-popup-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .map-popup-actions a, .map-popup-actions button {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #0F4C5C;
+      background: #0F4C5C;
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .map-popup-actions a.secondary {
+      background: #fff;
+      color: #0F4C5C;
+    }
+    .btn-locate-on-map {
+      font-size: 0.78rem;
+      margin-left: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--primary, #0F4C5C);
+      background: transparent;
+      color: var(--primary, #0F4C5C);
+      cursor: pointer;
+    }
+
+  
+    
+    /* ===== Phase 2: Destination detail modal ===== */
+    body.modal-open { overflow: hidden; }
+    .detail-overlay {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(15, 40, 48, 0.55);
+      display: none; align-items: flex-start; justify-content: center;
+      overflow-y: auto; padding: 16px 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .detail-overlay.open { display: flex; }
+    .detail-panel {
+      background: #fffef8;
+      border-radius: 18px;
+      max-width: 720px;
+      width: 100%;
+      max-height: min(92vh, 900px);
+      margin: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      overflow: hidden;
+      border: 1px solid #d0e0e4;
+      display: flex;
+      flex-direction: column;
+    }
+    .detail-hero {
+      position: relative;
+      height: 200px;
+      flex-shrink: 0;
+      background: linear-gradient(160deg, #0F4C5C, #1a7a6d);
+    }
+    .detail-hero img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .detail-hero-fallback {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.1rem; opacity: 0.85;
+    }
+    .detail-close {
+      position: absolute; top: 10px; right: 10px;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 0; background: rgba(0,0,0,0.5); color: #fff;
+      font-size: 1.35rem; cursor: pointer; line-height: 1;
+      z-index: 2;
+    }
+    .detail-close:focus { outline: 2px solid #FDE68A; outline-offset: 2px; }
+    .detail-body {
+      padding: 18px 20px 24px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+    }
+    .detail-body h2 {
+      margin: 0 0 6px; color: #0F4C5C; font-size: 1.35rem;
+    }
+    .detail-meta {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+      font-size: 0.82rem; color: #5a7a82;
+    }
+    .detail-meta span {
+      background: #e8f3f1; padding: 3px 10px; border-radius: 999px;
+    }
+    .detail-section {
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid #e2ebe9;
+    }
+    .detail-section h3 {
+      margin: 0 0 8px; font-size: 0.92rem; color: #0F4C5C;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .detail-section p, .detail-section li {
+      margin: 0 0 8px; font-size: 0.9rem; line-height: 1.55; color: #2a3f45;
+    }
+    .detail-section ul { padding-left: 1.15rem; margin: 0; }
+    .detail-actions {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid #e2ebe9;
+      position: sticky; bottom: 0;
+      background: #fffef8;
+      padding-bottom: 4px;
+    }
+    .detail-actions button, .detail-actions a {
+      font-size: 0.8rem; padding: 8px 12px; border-radius: 999px;
+      border: 1px solid #0F4C5C; cursor: pointer; text-decoration: none;
+      background: #0F4C5C; color: #fff; font-weight: 600;
+    }
+    .detail-actions button.secondary, .detail-actions a.secondary {
+      background: #fff; color: #0F4C5C;
+    }
+    .detail-actions button.favourited {
+      background: #b45309; border-color: #b45309; color: #fff;
+    }
+    .detail-actions button:focus, .detail-actions a:focus {
+      outline: 2px solid #0F4C5C; outline-offset: 2px;
+    }
+    .btn-view-details {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid #0F4C5C; background: #fff; color: #0F4C5C;
+      cursor: pointer; font-weight: 600;
+    }
+    @media (max-width: 520px) {
+      .detail-overlay { padding: 8px 6px; }
+      .detail-panel { max-height: 96vh; border-radius: 14px; }
+      .detail-hero { height: 160px; }
+      .detail-body { padding: 14px; }
+      .detail-actions button, .detail-actions a {
+        flex: 1 1 calc(50% - 8px); text-align: center;
+      }
+    }
+
+
+  
+    /* Mobile / a11y refinements */
+    :focus-visible {
+      outline: 2px solid #0F4C5C;
+      outline-offset: 2px;
+    }
+    .search-wrap input,
+    #searchInput {
+      font-size: 16px; /* reduce iOS zoom-on-focus */
+      min-height: 44px;
+    }
+    .pill, .btn-add, .btn-view-details, .btn-locate-on-map,
+    .detail-actions button, .detail-actions a {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    .nav-bar, header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    @media (max-width: 640px) {
+      #searchInput:focus {
+        position: relative;
+        z-index: 120;
+      }
+      .detail-panel { width: 100%; }
+    }
+
   </style>
+
+  <!-- Leaflet.js (OpenStreetMap) for interactive destination map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
 </head>
 <body>
 
@@ -844,6 +1057,7 @@
       <div class="nav-links">
         <a href="#overview">Overview &amp; History</a>
         <a href="#destinations">Destinations</a>
+        <a href="#destination-map">Map</a>
         <a href="#budget-calculator">Budget Planner</a>
       </div>
       <button type="button" class="budget-pill-btn" id="jumpBudgetBtn" aria-label="Jump to Trip Budget Calculator">
@@ -904,6 +1118,19 @@
   </header>
 
   <main class="wrap">
+    
+    <section id="destination-map" class="map-section" aria-labelledby="map-heading">
+      <div class="section-header">
+        <h2 id="map-heading">Explore on the Map</h2>
+        <p class="section-sub">All 16 destinations on a map powered by OpenStreetMap data and CARTO tiles. Click a marker for photo, details and directions.</p>
+      </div>
+      <div id="map" role="application" aria-label="Interactive map of Alappuzha destinations" style="height:420px;width:100%;border-radius:16px;border:1px solid #d0e0e4;z-index:1;"></div>
+      <p class="map-note" style="font-size:0.8rem;color:#5a7a82;margin-top:8px;">
+        Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> ·
+        Marker positions are approximate. Always verify locally.
+      </p>
+    </section>
+
     <section id="destinations" aria-labelledby="destHeading">
       <div class="section-head">
         <h2 id="destHeading">Explore Alappuzha Destinations</h2>
@@ -992,11 +1219,20 @@
       const DESTINATIONS = [
         {
           id: "backwaters-houseboats",
+        lat: 9.4981,
+        lng: 76.3385,
           name: "Alappuzha Backwaters & Houseboats",
           category: "Backwaters",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Houseboat_in_backwaters_of_Kerala.JPG?width=900",
-          attribution: "Wikimedia Commons (Houseboat in backwaters of Kerala.JPG)",
-          license: "CC BY / Open Commons",
+          attribution: "Commons file: Houseboat in backwaters of Kerala.JPG — creator metadata not retrieved in this environment; verify on file page",
+          license: "See https://commons.wikimedia.org/wiki/File:Houseboat_in_backwaters_of_Kerala.JPG",
+        location: "Alappuzha backwaters, Kerala",
+        history: "Alappuzha\u2019s canal network and houseboat culture grew from the region\u2019s role as a coir and spice trading hub under the Travancore kingdom and later colonial commerce. Houseboats (kettuvallam) were traditionally used to carry goods; many were adapted for tourism from the late 20th century.",
+        culture: "Houseboat stays are central to the modern Kerala backwater experience. Local cuisine (especially karimeen and toddy-shop style meals) is often served on board.",
+        duration: "Half day to overnight (typical houseboat package)",
+        guidelines: "Book through licensed operators. Life jackets and basic safety briefings are recommended. Respect private canals and local communities.",
+        howToReach: "Most cruises start from jetties in and around Alappuzha town. Alappuzha railway station and KSRTC bus stand are the main arrival points; taxis and autos connect to boarding points.",
+        nearby: ["Alappuzha Beach & Lighthouse", "Punnamada Lake", "Mullakkal Temple"],
           description: "Cruise through palm-fringed canals, Vembanad Lake expanses, and village waterways aboard traditional wooden kettuvallams or shikara boats.",
           highlights: [
             "Iconic kettuvallam houseboat & shikara canal cruises",
@@ -1015,11 +1251,20 @@
         },
         {
           id: "beach-lighthouse",
+        lat: 9.4939,
+        lng: 76.3209,
           name: "Alappuzha Beach & Lighthouse",
           category: "Beaches",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Alappuzha_Beach_Light_House.jpg?width=900",
           attribution: "Photo by Rahul Suresh (Alappuzha Beach Light House.jpg)",
-          license: "CC BY-SA 4.0",
+          license: "CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Alappuzha_Beach_Light_House.jpg",
+        location: "Alappuzha Beach, Alappuzha town",
+        history: "The Alappuzha Lighthouse was first lit in 1862 and remains a landmark of the town\u2019s maritime history. The beach and pier area have long been associated with the old port and coastal trade.",
+        culture: "Popular local promenade; evening walks and beach festivals are common. The lighthouse is a recognised tourist attraction maintained with public visiting hours on many weekdays.",
+        duration: "1\u20132 hours",
+        guidelines: "Lighthouse entry (when open) may have separate tickets for Indian and foreign visitors; confirm current hours and fees on site. Swim only in designated safe areas.",
+        howToReach: "Within Alappuzha town, reachable by auto-rickshaw, taxi or on foot from the railway station and bus stand.",
+        nearby: ["Alappuzha Port & Heritage Precinct", "Mullakkal Temple", "Punnamada Lake"],
           description: "A lively Arabian Sea shoreline featuring the historic 19th-century sea pier remains and the red-and-white 1862 Alappuzha Lighthouse.",
           highlights: [
             "137-year-old coastal sea pier & sunset promenade",
@@ -1027,8 +1272,8 @@
             "Adjacent Vijay Beach Park & maritime museum"
           ],
           bestTime: "November – February (4:30 PM – 6:30 PM)",
-          timings: "Beach: Open 24 hrs | Lighthouse: 9:00 AM – 11:45 AM & 2:00 PM – 5:30 PM (Closed Mondays)",
-          costLabel: "Free beach entry | ₹20 – ₹100 lighthouse & park",
+          timings: "Tue–Sun approx. 9:00–11:45 & 14:00–17:30; closed Monday (confirm at venue)",
+          costLabel: "Indicative entry ~₹20 Indians / ~₹50 foreigners (confirm at venue; camera fees may apply)",
           costBreakdown: "Beach access: Free | Lighthouse entry: ₹20 (Indians), ₹50 (Foreigners) | Camera/park extras: ₹20–₹50",
           options: [
             { label: "Beach Walk Only (Free)", min: 0, max: 0, perGroup: false },
@@ -1037,11 +1282,20 @@
         },
         {
           id: "marari-beach",
+        lat: 9.6025,
+        lng: 76.2999,
           name: "Marari Beach",
           category: "Beaches",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Shoreline_at_Marari_beach.JPG?width=900",
           attribution: "Photo by Mahendra M (Shoreline at Marari beach.JPG)",
           license: "CC BY-SA 3.0",
+        location: "Mararikulam, about 11 km north of Alappuzha",
+        history: "Marari takes its name from the nearby Mararikulam village. It developed as a quieter coastal alternative to the main Alappuzha beach, with fishing communities along the shore.",
+        culture: "Known for a relatively calm, village-beach atmosphere. Fishing activity and coconut groves characterise the coastal belt.",
+        duration: "2\u20134 hours (or full day with beach resort stay)",
+        guidelines: "Public beach; limited facilities in some stretches. Respect local fishing activity and keep the shore clean.",
+        howToReach: "By road from Alappuzha (approx. 11 km). Local buses and taxis available. Nearest major railhead: Alappuzha.",
+        nearby: ["Arthunkal Basilica", "Alappuzha Backwaters"],
           description: "A tranquil, palm-lined fishing village beach in Mararikulam offering uncrowded golden sands and serene Arabian Sea sunsets.",
           highlights: [
             "Peaceful, uncrowded shoreline ideal for evening walks",
@@ -1059,11 +1313,20 @@
         },
         {
           id: "krishnapuram-palace",
+        lat: 9.1503,
+        lng: 76.5086,
           name: "Krishnapuram Palace",
           category: "Heritage & Temples",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Krishnapuram_palace_rear_view.jpg?width=900",
           attribution: "Photo by Vijay Shankar (Krishnapuram palace rear view.jpg)",
           license: "Public Domain Mark",
+        location: "Krishnapuram, near Kayamkulam, Alappuzha district",
+        history: "An 18th-century palace associated with the Travancore kingdom and Marthanda Varma\u2019s period. It houses the famous Gajendra Moksham mural and is maintained as a protected monument and museum by the Archaeology Department of Kerala.",
+        culture: "Important example of Kerala palace architecture (pathinarukettu style influences) and a repository of regional artefacts, including the Kayamkulam sword display in museum context.",
+        duration: "1\u20132 hours",
+        guidelines: "Museum hours and entry fees are set by the Archaeology Department; confirm on arrival. Photography rules may apply inside.",
+        howToReach: "About 47 km south of Alappuzha on the NH corridor near Kayamkulam. Nearest railway: Kayamkulam Junction.",
+        nearby: ["Chettikulangara Devi Temple", "Kayamkulam town"],
           description: "An 18th-century Travancore architectural gem in Kayamkulam renowned for its gabled roofs, narrow corridors, and the monumental Gajendra Moksham mural.",
           highlights: [
             "Largest single-panel mural in Kerala (Gajendra Moksham)",
@@ -1071,8 +1334,8 @@
             "Archaeological museum with antique sculptures & coins"
           ],
           bestTime: "Year-round (Morning hours for softer light)",
-          timings: "9:30 AM – 4:30 PM (Closed on Mondays & public holidays)",
-          costLabel: "₹25 – ₹50 per person",
+          timings: "Tue–Sun approx. 9:00–13:00 & 14:00–16:30; closed Monday (Kerala Archaeology museum hours — confirm locally)",
+          costLabel: "Paid museum entry (published figures vary ~₹10–₹35 adults; confirm at ticket counter)",
           costBreakdown: "Adult entry: ₹25–₹35 | Child entry: ₹10 | Still camera / parking fee: ₹20–₹50",
           options: [
             { label: "Standard Museum Ticket (₹35/person)", min: 25, max: 50, perGroup: false }
@@ -1080,11 +1343,20 @@
         },
         {
           id: "kuttanad-paddy",
+        lat: 9.417,
+        lng: 76.48,
           name: "Kuttanad Paddy Fields",
           category: "Nature",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Kuttanad_,kerala.jpg?width=900",
           attribution: "Photo by Reshma.k.k (Kuttanad ,kerala.jpg)",
           license: "CC BY-SA 4.0",
+        location: "Kuttanad region, Alappuzha / Kottayam backwater belt",
+        history: "Kuttanad is one of the few regions in the world where farming is done below sea level. Reclamation and bund agriculture have a long history tied to local engineering and seasonal flooding of the Vembanad system.",
+        culture: "Often called the \u2018rice bowl of Kerala\u2019. Snake-boat traditions and agrarian festivals are closely linked to the water landscape.",
+        duration: "Half day (village / paddy tour)",
+        guidelines: "Access is typically via guided village or canoe tours. Trails can be wet; suitable footwear recommended. Do not enter private fields without permission.",
+        howToReach: "Approached from Alappuzha, Changanassery or Kottayam sides via road and water. Local tour operators arrange paddy-field and canal circuits.",
+        nearby: ["Pathiramanal Island", "Champakulam", "Punnamada Lake"],
           description: "Known as the 'Rice Bowl of Kerala', Kuttanad is one of the few places globally where lush emerald farming thrives 1.2 to 3 meters below sea level.",
           highlights: [
             "Vast below-sea-level paddy fields protected by earthen bunds",
@@ -1102,11 +1374,20 @@
         },
         {
           id: "pathiramanal-island",
+        lat: 9.6186,
+        lng: 76.385,
           name: "Pathiramanal Island",
           category: "Nature",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Pathiramanal_Island.jpg?width=900",
           attribution: "Photo by SidhardhRamesh (View of Pathiramanal Island.jpg)",
-          license: "CC BY-SA 4.0",
+          license: "CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:View_of_Pathiramanal_Island.jpg",
+        location: "Vembanad Lake, Muhamma panchayat, Alappuzha district",
+        history: "Pathiramanal (\u2018midnight sand\u2019) is a small island in Vembanad Lake, noted in regional tourism literature for birdlife and its setting between Alappuzha and Kumarakom shores.",
+        culture: "Popular as a nature stop on backwater routes; migratory birds are a seasonal highlight.",
+        duration: "1\u20132 hours on the island (plus boat time)",
+        guidelines: "Reachable only by boat. Carry drinking water; facilities are limited. Follow boatman / local guidance on paths.",
+        howToReach: "Boat from Muhamma jetty (about 1.5 km) or from other Vembanad points including routes linked to Kumarakom / Alappuzha.",
+        nearby: ["Kuttanad Paddy Fields", "Alappuzha Backwaters"],
           description: "A lush 10-acre uninhabited island nestled in Vembanad Lake, serving as a tranquil sanctuary for hundreds of resident and migratory birds.",
           highlights: [
             "Spot pintail ducks, cormorants, egrets, and kingfishers",
@@ -1124,11 +1405,20 @@
         },
         {
           id: "ambalapuzha-temple",
+        lat: 9.3836,
+        lng: 76.3695,
           name: "Ambalapuzha Sri Krishna Temple",
           category: "Heritage & Temples",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Ambalappuzha_Sree_Krishna_Temple_01.jpg?width=900",
           attribution: "Photo by Vijayanrajapuram (Ambalappuzha Sree Krishna Temple 01.jpg)",
           license: "CC BY-SA 4.0",
+        location: "Ambalappuzha, Alappuzha district",
+        history: "Ambalappuzha Sree Krishna Temple is traditionally dated to the 15th\u201317th century under the Chembakassery rulers and is counted among the major Krishna temples of the region. It is known for the daily offering of palpayasam.",
+        culture: "Important Vaishnava centre. The temple\u2019s palpayasam is widely known in Kerala temple culture.",
+        duration: "1\u20131.5 hours",
+        guidelines: "Standard temple dress code (shoulders and knees covered; men often required to remove upper garments in the inner areas as per local custom). Confirm darshan timings locally; festival days differ.",
+        howToReach: "On the Alappuzha\u2013Thiruvalla road corridor, about 13\u201314 km from Alappuzha. Buses and taxis available.",
+        nearby: ["Champakulam", "Karumadikuttan", "Alappuzha town"],
           description: "A revered 15th–17th century Kerala temple celebrated for its traditional architecture, Ottanthullal art heritage, and famous sweet milk pudding (Palpayasam).",
           highlights: [
             "Historic Chempakassery-era temple architecture & murals",
@@ -1146,11 +1436,20 @@
         },
         {
           id: "arthunkal-basilica",
+        lat: 9.6611,
+        lng: 76.3004,
           name: "St. Andrew's Basilica, Arthunkal",
           category: "Heritage & Temples",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arthunkal_old_Church.jpg?width=900",
           attribution: "Photo by Prince Mathew Kallupurakkan (Arthunkal old Church.jpg)",
           license: "CC BY-SA 3.0",
+        location: "Arthunkal, Cherthala, Alappuzha district",
+        history: "St. Andrew\u2019s Basilica traces its origins to Portuguese-era missionary activity in the 16th century and was rebuilt in later centuries. Elevated to basilica status in 2010. St. Sebastian is the principal object of popular devotion.",
+        culture: "Major Christian pilgrimage centre on the Kerala coast, especially during the January feast of St. Sebastian.",
+        duration: "1\u20132 hours",
+        guidelines: "Modest dress expected. Feast days are crowded; plan transport and parking accordingly.",
+        howToReach: "Coastal road north of Alappuzha (approx. 20\u201322 km). Buses from Alappuzha / Cherthala; nearest major towns Cherthala and Alappuzha.",
+        nearby: ["Marari Beach", "Alappuzha Backwaters"],
           description: "One of the oldest and most prominent coastal churches in Kerala, originally established in the 16th century and famous for its annual January feast.",
           highlights: [
             "Historic coastal sanctuary near Arthunkal Beach",
@@ -1169,11 +1468,20 @@
         ,
         {
           id: "international-coir-museum",
+        lat: 9.5626,
+        lng: 76.3279,
           name: "International Coir Museum, Kalavoor",
           category: "Engineering & Heritage",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/International_Coir_Museum_01.jpg?width=900",
           attribution: "Photo by Ganesh Mohan T (International Coir Museum 01.jpg)",
           license: "CC BY-SA 4.0",
+        location: "Kalavoor, Alappuzha district",
+        history: "Alappuzha has long been associated with the coir industry. The International Coir Museum showcases coir products, processes and the industrial heritage of the region.",
+        culture: "Highlights the craft and livelihood traditions of coir spinning and product making that shaped the local economy.",
+        duration: "1\u20131.5 hours",
+        guidelines: "Confirm opening days and entry arrangements before visiting; museum schedules can vary.",
+        howToReach: "Kalavoor is north of Alappuzha on the coastal / NH belt. Local buses and taxis from Alappuzha town.",
+        nearby: ["Marari Beach", "Alappuzha Beach"],
           description: "The world’s first dedicated coir museum, managed by the Coir Board of India. It traces the history, traditional and modern technology of Kerala’s coir industry – from coconut husk to finished mats, ropes and handicrafts.",
           highlights: [
             "Live displays of coir fibre extraction and spinning",
@@ -1181,8 +1489,8 @@
             "Coir artworks, products and souvenir shop"
           ],
           bestTime: "Year-round (weekday mornings quieter)",
-          timings: "9:30 AM – 5:00 PM (Closed Mondays)",
-          costLabel: "₹20 – ₹50 per person",
+          timings: "Approx. 9:30–17:00; often closed Monday (confirm with Coir Board / on site)",
+          costLabel: "Paid entry (reported ~₹20–₹50; confirm at venue / Coir Board)",
           costBreakdown: "Adult entry ~₹20–₹50 | Child concession | Camera fee may apply (~₹50)",
           options: [
             { label: "Standard Entry (₹40/person)", min: 20, max: 50, perGroup: false }
@@ -1190,11 +1498,20 @@
         },
         {
           id: "mannarasala-temple",
+        lat: 9.2898,
+        lng: 76.4457,
           name: "Mannarasala Sree Nagaraja Temple",
           category: "Heritage & Temples",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Mannarasala_Temple.jpg?width=900",
-          attribution: "Wikimedia Commons (Mannarasala serpent grove / temple)",
-          license: "CC BY-SA / Open Commons",
+          attribution: "Commons file: Mannarasala_Temple.jpg — creator metadata not retrieved here; verify on file page",
+          license: "See https://commons.wikimedia.org/wiki/File:Mannarasala_Temple.jpg",
+        location: "Near Haripad, Alappuzha district",
+        history: "Mannarasala Sree Nagaraja Temple is one of Kerala\u2019s foremost centres of serpent (Naga) worship, set in a sacred grove. Tradition links the site to ancient Naga reverence; the temple is widely documented in Kerala heritage sources.",
+        culture: "Known for thousands of Naga idols in the grove and for the Ayilyam festival. Unique among major temples for the role of a female priestly tradition in certain rites.",
+        duration: "1\u20132 hours",
+        guidelines: "Temple dress code applies. The grove paths can be uneven; move quietly and do not disturb idols or wildlife.",
+        howToReach: "About 3 km from Haripad (NH side). Haripad is well connected by rail and bus to Alappuzha and Kayamkulam.",
+        nearby: ["Haripad town", "Chettikulangara (further south)"],
           description: "One of Kerala’s most unique serpent temples, set in a sacred grove near Haripad. Thousands of stone Naga idols stand among the trees; the temple is traditionally administered by a priestess (Mannarasala Amma).",
           highlights: [
             "Sacred grove filled with thousands of serpent idols",
@@ -1212,11 +1529,20 @@
         },
         {
           id: "karumadikuttan",
+        lat: 9.3795,
+        lng: 76.3885,
           name: "Karumadikuttan Buddha Statue",
           category: "Heritage & Temples",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Karumadikkuttan_Buddha_statue_Karumady_Alappuzha_Kerala_India_01.jpg?width=900",
-          attribution: "Photo by Vijayanrajapuram (Karumadikkuttan Buddha statue Karumady Alappuzha Kerala India 01.jpg)",
-          license: "CC BY-SA 4.0",
+          attribution: "Photo by Vijayanrajapuram (Karumadikkuttan Buddha statue…)",
+          license: "CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Karumadikkuttan_Buddha_statue_Karumady_Alappuzha_Kerala_India_01.jpg",
+        location: "Karumady, near Ambalappuzha, Alappuzha district",
+        history: "Karumadikuttan is a historic granite Buddha statue, an important remnant of Buddhism\u2019s presence in Kerala. The image is associated with regional archaeological interest and is often linked in local accounts to periods when Buddhism flourished in the area.",
+        culture: "A quiet heritage stop reflecting Kerala\u2019s multi-religious historical layers beyond the dominant temple traditions.",
+        duration: "30\u201360 minutes",
+        guidelines: "Open-air / small-site visit. Keep the precinct clean; limited on-site interpretation.",
+        howToReach: "Near Ambalappuzha; reachable by local road from Alappuzha / Ambalappuzha. Combine with Ambalappuzha temple visits.",
+        nearby: ["Ambalapuzha Sri Krishna Temple", "Champakulam"],
           description: "An 11th-century (or earlier) black granite Buddha statue in Karumadi village near Ambalapuzha. The partially damaged seated figure is a rare surviving Buddhist monument in Kerala and is protected by the State Archaeology Department.",
           highlights: [
             "Rare black granite Buddha image from the medieval period",
@@ -1234,11 +1560,20 @@
         },
         {
           id: "mullakkal-temple",
+        lat: 9.497,
+        lng: 76.3431,
           name: "Mullakkal Rajarajeswari Temple",
           category: "Heritage & Temples",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Mullakkal_Devi.jpg?width=900",
           attribution: "Photo by Ajeshunnithan (Mullakkal Devi.jpg)",
-          license: "CC BY-SA 3.0",
+          license: "CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Mullakkal_Devi.jpg",
+        location: "Mullakkal, Alappuzha town",
+        history: "Mullakkal Rajarajeswari Temple is a prominent Devi temple in the heart of Alappuzha. It is closely associated with the town\u2019s urban religious life and annual festival traditions.",
+        culture: "The Mullakkal chirappu festival is a major local event. The temple is a familiar landmark for residents and visitors staying in town.",
+        duration: "45\u201390 minutes",
+        guidelines: "Standard Kerala temple dress code. Festival periods are crowded.",
+        howToReach: "Central Alappuzha; walking distance or short auto ride from the bus stand and market areas.",
+        nearby: ["Alappuzha Beach & Lighthouse", "Alappuzha Port", "Backwater jetties"],
           description: "A historic Bhagavathy temple in the heart of Alappuzha town, known for its open-roofed sanctum (unusual in Kerala) and the long Mullakkal Chirappu festival. The deity is popularly called Mullakkal Amma.",
           highlights: [
             "Open-roofed sreekovil (sanctum) dedicated to the Goddess",
@@ -1256,11 +1591,20 @@
         },
         {
           id: "punnamada-lake",
+        lat: 9.5145,
+        lng: 76.3475,
           name: "Punnamada Lake & Nehru Trophy Course",
           category: "Backwaters",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Nehru_Trophy_Boat_Race.jpg?width=900",
-          attribution: "Wikimedia Commons (snake boat / Punnamada related)",
-          license: "CC BY-SA / Open Commons",
+          attribution: "Commons file related to Nehru Trophy Boat Race — exact creator not verified in this environment; check file page",
+          license: "See Wikimedia Commons search for Nehru Trophy Boat Race",
+        location: "Punnamada, Alappuzha",
+        history: "Punnamada Lake is part of the Vembanad wetland system and is the traditional venue associated with the Nehru Trophy Boat Race (snake-boat race) held annually around the second Saturday of August.",
+        culture: "Snake-boat racing is a defining cultural spectacle of Alappuzha, drawing large crowds and national attention.",
+        duration: "1\u20132 hours (non-race days); race day is a full-day event",
+        guidelines: "On race days, follow official crowd and water-safety arrangements. Outside race season the lakeside is quieter; boat access depends on local operators.",
+        howToReach: "On the edge of Alappuzha town; autos and taxis from the centre. Race-day transport is specially regulated.",
+        nearby: ["Alappuzha Backwaters", "Mullakkal Temple", "Alappuzha Beach"],
           description: "The wide expanse of Punnamada Lake just outside Alappuzha town is the finishing stretch of the famous Nehru Trophy Boat Race. Even outside race season it offers peaceful early-morning and sunset boat rides with views of Chinese fishing nets and village life.",
           highlights: [
             "Home stretch of the annual Nehru Trophy Snake Boat Race",
@@ -1278,11 +1622,20 @@
         },
         {
           id: "champakulam",
+        lat: 9.4115,
+        lng: 76.412,
           name: "Champakulam & St. Mary’s Forane Church",
           category: "Culture & Literature",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Champakulam_-_St._Mary%27s_Church.jpg?width=900",
           attribution: "Photo by Ingo Mehling (Champakulam - St. Mary's Church.jpg)",
-          license: "CC BY-SA 4.0",
+          license: "CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Champakulam_-_St._Mary%27s_Church.jpg",
+        location: "Champakulam, Kuttanad, Alappuzha district",
+        history: "Champakulam is known for St. Mary\u2019s Forane Church (one of the historic churches of the region) and for the Champakulam Moolam boat race, among the older snake-boat events in the backwater calendar.",
+        culture: "A classic Kuttanad water-village setting combining Christian heritage and boat-race tradition.",
+        duration: "1.5\u20133 hours",
+        guidelines: "Church visit: modest dress. Boat-race days require early planning for transport and viewing points.",
+        howToReach: "Road and water links through Kuttanad from Alappuzha / Changanassery. Local buses and hired vehicles common.",
+        nearby: ["Kuttanad Paddy Fields", "Ambalapuzha Temple", "Pathiramanal (by longer boat routes)"],
           description: "Historic riverside village on the Pamba, famous for the Champakulam Moolam boat race and the ancient St. Mary’s Forane Church (one of the oldest churches in Kerala). The area preserves traditional Kuttanad village culture and coir-related livelihoods.",
           highlights: [
             "One of Kerala’s oldest churches and Christian heritage",
@@ -1300,11 +1653,20 @@
         },
         {
           id: "alappuzha-port-heritage",
+        lat: 9.4905,
+        lng: 76.3255,
           name: "Alappuzha Port & Heritage Precinct",
           category: "Engineering & Heritage",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Alappuzha_beach.jpg?width=900",
           attribution: "Photo by Vimaljoseph93 (Alappuzha beach.jpg) — historic pier / port area",
-          license: "CC BY-SA 4.0",
+          license: "CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Alappuzha_beach.jpg",
+        location: "Historic port and canal precinct, Alappuzha town",
+        history: "Alappuzha\u2019s commercial canals and port infrastructure are associated with the 18th-century development under Raja Kesavadas and the town\u2019s later growth as a coir and spice export centre. Heritage interpretation projects have been developed around surviving warehouses and waterways.",
+        culture: "Illustrates how water transport shaped the urban form of the \u2018Venice of the East\u2019.",
+        duration: "1\u20132 hours (walk)",
+        guidelines: "Outdoor precinct largely free to walk. Individual museum spaces, if open, may charge nominal entry\u2014confirm on site.",
+        howToReach: "Central / beach-side Alappuzha; combine with beach and lighthouse visits.",
+        nearby: ["Alappuzha Beach & Lighthouse", "Mullakkal Temple"],
           description: "The historic port area planned by Raja Kesavadas in the 18th century, with commercial canals, warehouses and the evolving Port Museum / heritage project. It tells the story of Alappuzha’s rise as a coir, spice and maritime trading hub.",
           highlights: [
             "18th-century planned commercial canals and port infrastructure",
@@ -1323,11 +1685,20 @@
 ,
       {
         id: "chettikulangara-devi-temple",
+        lat: 9.2276,
+        lng: 76.5172,
         name: "Chettikulangara Devi Temple",
         category: "Heritage & Temples",
         imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/CHETTIKULANGARA_TEMPLE.jpg?width=900",
         attribution: "Photo by RajeshUnuppally (CHETTIKULANGARA TEMPLE.jpg)",
-        license: "CC BY-SA 3.0",
+        license: "CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:CHETTIKULANGARA_TEMPLE.jpg",
+        location: "Chettikulangara, near Kayamkulam, Alappuzha district",
+        history: "Chettikulangara Bhagavathy Temple is a major Devi temple of Central Travancore, widely known for the Kettukazhcha festival (huge decorated structures) and the Kuthiyottam ritual.",
+        culture: "Kettukazhcha and Kuthiyottam draw large numbers of devotees and are central to the temple\u2019s identity in Kerala festival culture.",
+        duration: "1\u20132 hours (longer during festival)",
+        guidelines: "Temple dress code. Festival days (around February\u2013March) are extremely crowded; follow local instructions.",
+        howToReach: "Near Kayamkulam / Mavelikkara belt. Kayamkulam and Mavelikkara railway stations are the usual railheads; local road access from NH.",
+        nearby: ["Krishnapuram Palace", "Kayamkulam town"],
         description: "Ancient Bhadrakali temple in Chettikulangara, near Kayamkulam (Alappuzha district), famous for the spectacular Kettukazhcha festival with towering decorated chariots and the unique Kuthiyottam ritual. One of the major Devi temples of Central Travancore.",
         highlights: [
           "Kettukazhcha festival (huge decorated structures)",
@@ -1354,8 +1725,20 @@
         query: "",
         sort: "featured",
         travelers: 1,
-        selected: {}
+        selected: {},
+        favourites: {}
       };
+
+      // Load favourites from localStorage
+      try {
+        const favRaw = localStorage.getItem("alappuzha_favourites");
+        if (favRaw) state.favourites = JSON.parse(favRaw) || {};
+      } catch (e) { /* ignore */ }
+
+      function saveFavourites() {
+        try { localStorage.setItem("alappuzha_favourites", JSON.stringify(state.favourites)); }
+        catch (e) { /* ignore */ }
+      }
 
       const $ = (sel, root = document) => root.querySelector(sel);
       const esc = (str) => String(str).replace(/[&<>"]/g, (ch) => ({
@@ -1536,6 +1919,8 @@
                   <button type="button" class="btn-add ${isSelected ? "added" : ""}" data-toggle="${esc(d.id)}" aria-pressed="${isSelected}">
                     ${isSelected ? "✓ Added to Trip Plan" : "+ Add to Trip Budget"}
                   </button>
+                  <button type="button" class="btn-view-details" data-detail="${esc(d.id)}">View Details</button>
+                  <button type="button" class="btn-locate-on-map" onclick="locateOnMap('${esc(d.id)}')" title="Show this destination on the map">View on Map</button>
                 </div>
               </div>
             </article>
@@ -1732,11 +2117,322 @@
         }
       });
 
+      
+      /* ========== PHASE 1: Leaflet Interactive Map ========== */
+      let tourMap = null;
+      let markerById = {};
+
+      function initTourMap() {
+        const el = document.getElementById("map");
+        if (!el || typeof L === "undefined") return;
+
+        tourMap = L.map("map", { scrollWheelZoom: false }).setView([9.50, 76.34], 10);
+
+        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+          maxZoom: 19,
+          subdomains: "abcd",
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+        }).addTo(tourMap);
+
+        // Enable scroll zoom only after user focuses the map
+        tourMap.on("focus", () => tourMap.scrollWheelZoom.enable());
+        tourMap.on("blur", () => tourMap.scrollWheelZoom.disable());
+
+        const cluster = (typeof L.markerClusterGroup === "function")
+          ? L.markerClusterGroup({ maxClusterRadius: 40 })
+          : null;
+
+        const bounds = [];
+        DESTINATIONS.forEach((d) => {
+          if (typeof d.lat !== "number" || typeof d.lng !== "number") return;
+          const marker = L.marker([d.lat, d.lng]);
+          const imgHtml = d.imageUrl
+            ? `<img src="${esc(d.imageUrl)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.remove();">`
+            : "";
+          const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}`;
+          const popup = `
+            ${imgHtml}
+            <strong>${esc(d.name)}</strong>
+            <div style="font-size:0.8rem;color:#5a7a82;margin-bottom:4px;">${esc(d.category)}</div>
+            <div style="font-size:0.82rem;line-height:1.35;">${esc((d.description || "").slice(0, 120))}${(d.description || "").length > 120 ? "…" : ""}</div>
+            <div class="map-popup-actions">
+              <a href="${gmaps}" target="_blank" rel="noopener">Directions</a>
+              <button type="button" class="secondary" data-map-add="${esc(d.id)}">Add to Trip</button>
+            </div>
+          `;
+          marker.bindPopup(popup);
+          markerById[d.id] = marker;
+          bounds.push([d.lat, d.lng]);
+          if (cluster) cluster.addLayer(marker);
+          else marker.addTo(tourMap);
+        });
+
+        if (cluster) tourMap.addLayer(cluster);
+        if (bounds.length) tourMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 });
+
+        // Delegate "Add to Trip" from popups
+        el.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-map-add]");
+          if (!btn) return;
+          const id = btn.getAttribute("data-map-add");
+          if (!Object.prototype.hasOwnProperty.call(state.selected, id)) {
+            state.selected[id] = 0;
+            showToast("Added to trip budget");
+            renderDestinations();
+            renderBudgetCalculator();
+          } else {
+            showToast("Already in trip plan");
+          }
+        });
+      }
+
+      function locateOnMap(id) {
+        const marker = markerById[id];
+        if (!marker || !tourMap) return;
+        const latlng = marker.getLatLng();
+        document.getElementById("destination-map")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        // Zoom then open popup (works with or without clustering)
+        tourMap.flyTo(latlng, 14, { duration: 0.6 });
+        setTimeout(() => {
+          if (marker.__parent && typeof marker.__parent.spiderfy === "function") {
+            marker.__parent.spiderfy();
+          }
+          marker.openPopup();
+        }, 650);
+      }
+
+      // Expose for card buttons
+      window.locateOnMap = locateOnMap;
+
+      
+      
+      /* ========== PHASE 2: Destination detail views (a11y refined) ========== */
+      let detailLastFocus = null;
+      let detailFocusTrapHandler = null;
+
+      function getDetailFocusable() {
+        const panel = document.getElementById("detailPanel");
+        if (!panel) return [];
+        return Array.from(panel.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )).filter((el) => !el.disabled && el.offsetParent !== null);
+      }
+
+      function openDetail(id) {
+        const d = DESTINATIONS.find((x) => x.id === id);
+        if (!d) return;
+        const overlay = document.getElementById("detailOverlay");
+        const hero = document.getElementById("detailHero");
+        const body = document.getElementById("detailBody");
+        if (!overlay || !hero || !body) return;
+
+        detailLastFocus = document.activeElement;
+
+        const gmaps = (typeof d.lat === "number" && typeof d.lng === "number")
+          ? `https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}`
+          : null;
+
+        if (d.imageUrl) {
+          hero.innerHTML = `
+            <img src="${esc(d.imageUrl)}" alt="${esc(d.name)}" referrerpolicy="no-referrer"
+              onerror="this.onerror=null;this.parentNode.querySelector('img')?.remove(); if(!this.parentNode.querySelector('.detail-hero-fallback')){const f=document.createElement('div');f.className='detail-hero-fallback';f.textContent='${esc(d.name).replace(/'/g, "\\'")}';this.parentNode.insertBefore(f,this.parentNode.firstChild);}">
+            <button type="button" class="detail-close" id="detailCloseBtn" aria-label="Close detail view">×</button>
+          `;
+        } else {
+          hero.innerHTML = `
+            <div class="detail-hero-fallback">${esc(d.name)}</div>
+            <button type="button" class="detail-close" id="detailCloseBtn" aria-label="Close detail view">×</button>
+          `;
+        }
+
+        const isFav = Object.prototype.hasOwnProperty.call(state.favourites, d.id);
+        const isSel = Object.prototype.hasOwnProperty.call(state.selected, d.id);
+        const nearbyList = (d.nearby || []).map((n) => `<li>${esc(n)}</li>`).join("") || "<li>See map for nearby stops</li>";
+
+        body.innerHTML = `
+          <h2 id="detailTitle">${esc(d.name)}</h2>
+          <div class="detail-meta">
+            <span>${esc(d.category || "")}</span>
+            <span>${esc(d.location || "Alappuzha district, Kerala")}</span>
+            ${typeof d.lat === "number" ? `<span>${d.lat.toFixed(4)}°N, ${d.lng.toFixed(4)}°E</span>` : ""}
+          </div>
+          <p>${esc(d.description || "")}</p>
+
+          <div class="detail-section">
+            <h3>Historical &amp; cultural significance</h3>
+            <p>${esc(d.history || "Detailed historical notes for this site are limited in open reference sources; local heritage offices may hold further records.")}</p>
+            ${d.culture ? `<p>${esc(d.culture)}</p>` : ""}
+          </div>
+
+          <div class="detail-section">
+            <h3>Visitor information</h3>
+            <p><strong>Recommended duration:</strong> ${esc(d.duration || "Confirm locally")}</p>
+            <p><strong>Best time:</strong> ${esc(d.bestTime || "Confirm locally")}</p>
+            <p><strong>Timings:</strong> ${esc(d.timings || "Confirm locally")}</p>
+            <p><strong>Est. cost:</strong> ${esc(d.costLabel || "Confirm locally — see trip budget options")}</p>
+            <p><strong>Guidelines:</strong> ${esc(d.guidelines || "Follow local instructions and temple/site dress codes where applicable.")}</p>
+          </div>
+
+          <div class="detail-section">
+            <h3>How to reach</h3>
+            <p>${esc(d.howToReach || "Reachable from Alappuzha town by local road or water transport. Confirm current routes locally.")}</p>
+          </div>
+
+          <div class="detail-section">
+            <h3>Nearby attractions</h3>
+            <ul>${nearbyList}</ul>
+          </div>
+
+          <div class="detail-section">
+            <h3>Photo credit</h3>
+            <p style="font-size:0.82rem;color:#5a7a82;">${esc(d.attribution || "Unverified")} · ${esc(d.license || "See Wikimedia Commons file page")}</p>
+          </div>
+
+          <div class="detail-actions">
+            <button type="button" data-detail-trip="${esc(d.id)}">${isSel ? "✓ In Trip Plan" : "+ Add to Trip"}</button>
+            <button type="button" class="secondary${isFav ? " favourited" : ""}" data-detail-fav="${esc(d.id)}">${isFav ? "★ Saved" : "☆ Save to Favourites"}</button>
+            <button type="button" class="secondary" data-detail-map="${esc(d.id)}">View on Map</button>
+            ${gmaps ? `<a class="secondary" href="${gmaps}" target="_blank" rel="noopener">Directions</a>` : ""}
+            <button type="button" class="secondary" id="detailBackBtn">Close</button>
+          </div>
+        `;
+
+        overlay.hidden = false;
+        overlay.classList.add("open");
+        document.body.classList.add("modal-open");
+
+        // Inert background (modern browsers)
+        const mainRoot = document.querySelector("main") || document.body;
+        document.querySelectorAll("body > *:not(#detailOverlay)").forEach((el) => {
+          if (el.id !== "detailOverlay") {
+            try { el.inert = true; } catch (err) { /* older browsers */ }
+            el.setAttribute("aria-hidden", "true");
+          }
+        });
+
+        // Focus close button first
+        const closeBtn = document.getElementById("detailCloseBtn");
+        closeBtn?.focus();
+
+        // Focus trap
+        if (detailFocusTrapHandler) {
+          document.removeEventListener("keydown", detailFocusTrapHandler);
+        }
+        detailFocusTrapHandler = (e) => {
+          if (e.key !== "Tab") return;
+          const list = getDetailFocusable();
+          if (!list.length) return;
+          const first = list[0];
+          const last = list[list.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        };
+        document.addEventListener("keydown", detailFocusTrapHandler);
+
+        document.getElementById("detailCloseBtn")?.addEventListener("click", closeDetail);
+        document.getElementById("detailBackBtn")?.addEventListener("click", closeDetail);
+      }
+
+      function closeDetail() {
+        const overlay = document.getElementById("detailOverlay");
+        if (!overlay || !overlay.classList.contains("open")) return;
+        overlay.classList.remove("open");
+        overlay.hidden = true;
+        document.body.classList.remove("modal-open");
+
+        document.querySelectorAll("[aria-hidden='true']").forEach((el) => {
+          el.removeAttribute("aria-hidden");
+          try { el.inert = false; } catch (err) { /* */ }
+        });
+
+        if (detailFocusTrapHandler) {
+          document.removeEventListener("keydown", detailFocusTrapHandler);
+          detailFocusTrapHandler = null;
+        }
+
+        if (detailLastFocus && typeof detailLastFocus.focus === "function") {
+          detailLastFocus.focus();
+        }
+        detailLastFocus = null;
+      }
+
+
+      // Overlay click outside panel closes
+      document.getElementById("detailOverlay")?.addEventListener("click", (e) => {
+        if (e.target.id === "detailOverlay") closeDetail();
+      });
+
+      // Escape key
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDetail();
+      });
+
+      // Detail action delegation
+      document.getElementById("detailBody")?.addEventListener("click", (e) => {
+        const trip = e.target.closest("[data-detail-trip]");
+        const fav = e.target.closest("[data-detail-fav]");
+        const map = e.target.closest("[data-detail-map]");
+        if (trip) {
+          const id = trip.getAttribute("data-detail-trip");
+          if (Object.prototype.hasOwnProperty.call(state.selected, id)) {
+            delete state.selected[id];
+            showToast("Removed from trip budget");
+          } else {
+            state.selected[id] = 0;
+            showToast("Added to trip budget");
+          }
+          renderDestinations();
+          renderBudgetCalculator();
+          openDetail(id); // refresh buttons
+        }
+        if (fav) {
+          const id = fav.getAttribute("data-detail-fav");
+          if (Object.prototype.hasOwnProperty.call(state.favourites, id)) {
+            delete state.favourites[id];
+            showToast("Removed from favourites");
+          } else {
+            state.favourites[id] = true;
+            showToast("Saved to favourites");
+          }
+          saveFavourites();
+          openDetail(id);
+          renderDestinations();
+        }
+        if (map) {
+          const id = map.getAttribute("data-detail-map");
+          closeDetail();
+          setTimeout(() => locateOnMap(id), 200);
+        }
+      });
+
+      
+      $("#cardsGrid").addEventListener("click", (e) => {
+        const det = e.target.closest("[data-detail]");
+        if (det) {
+          openDetail(det.getAttribute("data-detail"));
+        }
+      });
+
       /* Initial Render */
       renderCategoryPills();
       renderDestinations();
       renderBudgetCalculator();
+      initTourMap();
     })();
   </script>
+
+  <!-- Phase 2: Destination detail modal -->
+  <div id="detailOverlay" class="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="detail-panel" id="detailPanel">
+      <div class="detail-hero" id="detailHero"></div>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+  </div>
+
 </body>
 </html>
