@@ -867,7 +867,7 @@
         </p>
         <div class="hero-stats">
           <div class="stat-chip">
-            <strong>8 Curated Landmarks</strong>
+            <strong>16 Curated Landmarks</strong>
             Backwaters, Beaches, Heritage &amp; Nature
           </div>
           <div class="stat-chip">
@@ -926,7 +926,7 @@
             <option value="cost-desc">Sort: Cost (High to Low)</option>
             <option value="name">Sort: Name (A–Z)</option>
           </select>
-          <span class="result-count" id="resultCount">Showing 8 destinations</span>
+          <span class="result-count" id="resultCount">Showing 16 destinations</span>
         </div>
       </div>
 
@@ -943,7 +943,7 @@
             <label for="travelerMinus">Number of Travelers</label>
             <div class="stepper" role="group" aria-label="Adjust number of travelers">
               <button type="button" id="travelerMinus" aria-label="Decrease travelers">−</button>
-              <span id="travelerCount">2</span>
+              <span id="travelerCount">1</span>
               <button type="button" id="travelerPlus" aria-label="Increase travelers">+</button>
             </div>
           </div>
@@ -1104,8 +1104,8 @@
           id: "pathiramanal-island",
           name: "Pathiramanal Island",
           category: "Nature",
-          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Pathiramanal_Island_in_Vembanad_lake.jpg?width=900",
-          attribution: "Photo by Rajkrishnan R (Pathiramanal Island in Vembanad lake.jpg)",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Pathiramanal_Island.jpg?width=900",
+          attribution: "Photo by SidhardhRamesh (View of Pathiramanal Island.jpg)",
           license: "CC BY-SA 4.0",
           description: "A lush 10-acre uninhabited island nestled in Vembanad Lake, serving as a tranquil sanctuary for hundreds of resident and migratory birds.",
           highlights: [
@@ -1166,19 +1166,195 @@
             { label: "Visit + Local Coastal Transit (₹100/person)", min: 50, max: 150, perGroup: false }
           ]
         }
+        ,
+        {
+          id: "international-coir-museum",
+          name: "International Coir Museum, Kalavoor",
+          category: "Engineering & Heritage",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/International_Coir_Museum_01.jpg?width=900",
+          attribution: "Photo by Ganesh Mohan T (International Coir Museum 01.jpg)",
+          license: "CC BY-SA 4.0",
+          description: "The world’s first dedicated coir museum, managed by the Coir Board of India. It traces the history, traditional and modern technology of Kerala’s coir industry – from coconut husk to finished mats, ropes and handicrafts.",
+          highlights: [
+            "Live displays of coir fibre extraction and spinning",
+            "Historic tools and industrial evolution of the coir trade",
+            "Coir artworks, products and souvenir shop"
+          ],
+          bestTime: "Year-round (weekday mornings quieter)",
+          timings: "9:30 AM – 5:00 PM (Closed Mondays)",
+          costLabel: "₹20 – ₹50 per person",
+          costBreakdown: "Adult entry ~₹20–₹50 | Child concession | Camera fee may apply (~₹50)",
+          options: [
+            { label: "Standard Entry (₹40/person)", min: 20, max: 50, perGroup: false }
+          ]
+        },
+        {
+          id: "mannarasala-temple",
+          name: "Mannarasala Sree Nagaraja Temple",
+          category: "Heritage & Temples",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Mannarasala_Temple.jpg?width=900",
+          attribution: "Wikimedia Commons (Mannarasala serpent grove / temple)",
+          license: "CC BY-SA / Open Commons",
+          description: "One of Kerala’s most unique serpent temples, set in a sacred grove near Haripad. Thousands of stone Naga idols stand among the trees; the temple is traditionally administered by a priestess (Mannarasala Amma).",
+          highlights: [
+            "Sacred grove filled with thousands of serpent idols",
+            "Famous for fertility-related offerings (Uruli Kamazhthal)",
+            "Major Ayilyam festival in the Malayalam month of Thulam"
+          ],
+          bestTime: "October – March (Ayilyam festival in Oct–Nov is peak)",
+          timings: "Morning: 5:00 AM – 11:00/12:00 PM | Evening: 5:30 PM – 7:30 PM",
+          costLabel: "Free darshan | Offerings ₹20 – ₹500+",
+          costBreakdown: "General entry: Free | Special poojas/offerings extra (Noorum Palum etc.)",
+          options: [
+            { label: "Temple Darshan Only (Free)", min: 0, max: 0, perGroup: false },
+            { label: "Darshan + Simple Offering (₹150/person)", min: 50, max: 300, perGroup: false }
+          ]
+        },
+        {
+          id: "karumadikuttan",
+          name: "Karumadikuttan Buddha Statue",
+          category: "Heritage & Temples",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Karumadikkuttan_Buddha_statue_Karumady_Alappuzha_Kerala_India_01.jpg?width=900",
+          attribution: "Photo by Vijayanrajapuram (Karumadikkuttan Buddha statue Karumady Alappuzha Kerala India 01.jpg)",
+          license: "CC BY-SA 4.0",
+          description: "An 11th-century (or earlier) black granite Buddha statue in Karumadi village near Ambalapuzha. The partially damaged seated figure is a rare surviving Buddhist monument in Kerala and is protected by the State Archaeology Department.",
+          highlights: [
+            "Rare black granite Buddha image from the medieval period",
+            "Quiet village setting on the Ambalapuzha–Thiruvalla road",
+            "Protected archaeological monument"
+          ],
+          bestTime: "October – March (mornings or late afternoon)",
+          timings: "Approx. 8:00 AM – 6:00 PM (daylight hours)",
+          costLabel: "Free entry",
+          costBreakdown: "No entry fee | Donations optional | Local transit from Ambalapuzha ~₹50–₹150",
+          options: [
+            { label: "Site Visit (Free)", min: 0, max: 0, perGroup: false },
+            { label: "With Local Auto from Ambalapuzha (₹100/person)", min: 50, max: 150, perGroup: false }
+          ]
+        },
+        {
+          id: "mullakkal-temple",
+          name: "Mullakkal Rajarajeswari Temple",
+          category: "Heritage & Temples",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Mullakkal_Devi.jpg?width=900",
+          attribution: "Photo by Ajeshunnithan (Mullakkal Devi.jpg)",
+          license: "CC BY-SA 3.0",
+          description: "A historic Bhagavathy temple in the heart of Alappuzha town, known for its open-roofed sanctum (unusual in Kerala) and the long Mullakkal Chirappu festival. The deity is popularly called Mullakkal Amma.",
+          highlights: [
+            "Open-roofed sreekovil (sanctum) dedicated to the Goddess",
+            "Annual Mullakkal Chirappu festival (Nov–Dec)",
+            "Centrally located and easy to combine with town walks"
+          ],
+          bestTime: "Year-round; festival season Nov–Dec is vibrant",
+          timings: "Morning ~5:00 AM – 12:00 PM | Evening ~5:00 PM – 8:00/9:00 PM",
+          costLabel: "Free entry",
+          costBreakdown: "Temple entry: Free | Optional offerings / special poojas extra",
+          options: [
+            { label: "Temple Darshan (Free)", min: 0, max: 0, perGroup: false },
+            { label: "Darshan + Small Offering (₹100/person)", min: 50, max: 200, perGroup: false }
+          ]
+        },
+        {
+          id: "punnamada-lake",
+          name: "Punnamada Lake & Nehru Trophy Course",
+          category: "Backwaters",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Nehru_Trophy_Boat_Race.jpg?width=900",
+          attribution: "Wikimedia Commons (snake boat / Punnamada related)",
+          license: "CC BY-SA / Open Commons",
+          description: "The wide expanse of Punnamada Lake just outside Alappuzha town is the finishing stretch of the famous Nehru Trophy Boat Race. Even outside race season it offers peaceful early-morning and sunset boat rides with views of Chinese fishing nets and village life.",
+          highlights: [
+            "Home stretch of the annual Nehru Trophy Snake Boat Race",
+            "Scenic lake views ideal for photography and short cruises",
+            "Easy access from Alappuzha town jetties"
+          ],
+          bestTime: "October – March (race usually 2nd Saturday of August)",
+          timings: "Daylight hours; boat operators typically 7:00 AM – 6:00 PM",
+          costLabel: "Free lakeside | Boat rides ₹200 – ₹1,500+",
+          costBreakdown: "Shore viewing: Free | Shared boat / shikara: ₹200–₹800 | Private short cruise higher",
+          options: [
+            { label: "Lakeside Visit (Free)", min: 0, max: 0, perGroup: false },
+            { label: "Shared Boat / Shikara Ride (₹400/person)", min: 200, max: 800, perGroup: false }
+          ]
+        },
+        {
+          id: "champakulam",
+          name: "Champakulam & St. Mary’s Forane Church",
+          category: "Culture & Literature",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Champakulam_-_St._Mary%27s_Church.jpg?width=900",
+          attribution: "Photo by Ingo Mehling (Champakulam - St. Mary's Church.jpg)",
+          license: "CC BY-SA 4.0",
+          description: "Historic riverside village on the Pamba, famous for the Champakulam Moolam boat race and the ancient St. Mary’s Forane Church (one of the oldest churches in Kerala). The area preserves traditional Kuttanad village culture and coir-related livelihoods.",
+          highlights: [
+            "One of Kerala’s oldest churches and Christian heritage",
+            "Champakulam Moolam boat race tradition",
+            "Authentic Kuttanad village canals and lifestyle"
+          ],
+          bestTime: "October – March; Moolam boat race in June–July period",
+          timings: "Church: typically 6:00 AM – 7:00 PM | Village open anytime",
+          costLabel: "Free village & church entry | Boat / local costs extra",
+          costBreakdown: "Church & village walk: Free | Local canoe or auto transit: ₹100–₹400",
+          options: [
+            { label: "Village & Church Visit (Free)", min: 0, max: 0, perGroup: false },
+            { label: "With Local Canal Boat Experience (₹300/person)", min: 150, max: 500, perGroup: false }
+          ]
+        },
+        {
+          id: "alappuzha-port-heritage",
+          name: "Alappuzha Port & Heritage Precinct",
+          category: "Engineering & Heritage",
+          imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Alappuzha_beach.jpg?width=900",
+          attribution: "Photo by Vimaljoseph93 (Alappuzha beach.jpg) — historic pier / port area",
+          license: "CC BY-SA 4.0",
+          description: "The historic port area planned by Raja Kesavadas in the 18th century, with commercial canals, warehouses and the evolving Port Museum / heritage project. It tells the story of Alappuzha’s rise as a coir, spice and maritime trading hub.",
+          highlights: [
+            "18th-century planned commercial canals and port infrastructure",
+            "Ongoing Alappuzha Heritage Project museums and conservation",
+            "Insight into the coir and spice trade that shaped the town"
+          ],
+          bestTime: "October – March (mornings)",
+          timings: "Outdoor precinct open daytime; museum hours vary (check locally)",
+          costLabel: "Mostly free | Museum tickets if open ₹20 – ₹100",
+          costBreakdown: "Canal & port walk: Free | Individual heritage museums may charge nominal entry",
+          options: [
+            { label: "Heritage Walk (Free)", min: 0, max: 0, perGroup: false },
+            { label: "Walk + Museum Entry (₹60/person)", min: 30, max: 100, perGroup: false }
+          ]
+        }
+,
+      {
+        id: "chettikulangara-devi-temple",
+        name: "Chettikulangara Devi Temple",
+        category: "Heritage & Temples",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/CHETTIKULANGARA_TEMPLE.jpg?width=900",
+        attribution: "Photo by RajeshUnuppally (CHETTIKULANGARA TEMPLE.jpg)",
+        license: "CC BY-SA 3.0",
+        description: "Ancient Bhadrakali temple in Chettikulangara, near Kayamkulam (Alappuzha district), famous for the spectacular Kettukazhcha festival with towering decorated chariots and the unique Kuthiyottam ritual. One of the major Devi temples of Central Travancore.",
+        highlights: [
+          "Kettukazhcha festival (huge decorated structures)",
+          "Kuthiyottam ritual",
+          "Historic Bhadrakali shrine",
+          "Traditional Kerala temple architecture"
+        ],
+        bestTime: "February – March (for Kettukazhcha festival); otherwise year-round",
+        timings: "Temple open approximately 5:00 AM – 12:00 PM & 5:00 PM – 8:00 PM (confirm locally; festival days differ)",
+        costLabel: "Free entry (donations welcome)",
+        costBreakdown: "No fixed entry fee. Special offerings and prasadam charges vary. Festival-period expenses higher.",
+        options: [
+          { label: "General darshan (free)", min: 0, max: 0, perGroup: false },
+          { label: "Special offering / vazhipadu (typical range)", min: 50, max: 500, perGroup: false }
+        ]
+      }
+
       ];
 
-      const CATEGORIES = ["All", "Backwaters", "Beaches", "Heritage & Temples", "Nature"];
+      const CATEGORIES = ["All", "Backwaters", "Beaches", "Heritage & Temples", "Nature", "Museums", "Culture & Literature", "Engineering & Heritage"];
 
       const state = {
         category: "All",
         query: "",
         sort: "featured",
-        travelers: 2,
-        selected: {
-          "backwaters-houseboats": 1,
-          "beach-lighthouse": 1
-        }
+        travelers: 1,
+        selected: {}
       };
 
       const $ = (sel, root = document) => root.querySelector(sel);
