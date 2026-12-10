@@ -920,8 +920,57 @@
       flex-shrink: 0;
       background: linear-gradient(160deg, #0F4C5C, #1a7a6d);
     }
-    .detail-hero img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+    .detail-hero img,
+    .detail-hero svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .leaflet-popup-content svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .legal-notice-dialog {
+      width: calc(100% - 32px);
+      max-width: 520px;
+      padding: 22px;
+      border: 1px solid #d0e0e4;
+      border-radius: 18px;
+      color: #2a3f45;
+      background: #fffef8;
+    }
+
+    .legal-notice-dialog::backdrop {
+      background: rgba(15, 40, 48, 0.55);
+    }
+
+    .legal-notice-dialog h2 {
+      margin: 0 0 12px;
+      color: #0F4C5C;
+      font-size: 1.2rem;
+    }
+
+    .legal-notice-dialog p {
+      line-height: 1.55;
+    }
+
+    .legal-notice-dialog form {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .legal-notice-dialog button {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid #0F4C5C;
+      border-radius: 999px;
+      background: #0F4C5C;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
     }
     .detail-hero-fallback {
       width: 100%; height: 100%;
@@ -1001,35 +1050,6 @@
       }
     }
 
-
-  
-    /* Mobile / a11y refinements */
-    :focus-visible {
-      outline: 2px solid #0F4C5C;
-      outline-offset: 2px;
-    }
-    .search-wrap input,
-    #searchInput {
-      font-size: 16px; /* reduce iOS zoom-on-focus */
-      min-height: 44px;
-    }
-    .pill, .btn-add, .btn-view-details, .btn-locate-on-map,
-    .detail-actions button, .detail-actions a {
-      min-height: 44px;
-      min-width: 44px;
-    }
-    .nav-bar, header.site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    @media (max-width: 640px) {
-      #searchInput:focus {
-        position: relative;
-        z-index: 120;
-      }
-      .detail-panel { width: 100%; }
-    }
 
   </style>
 
@@ -1203,10 +1223,19 @@
 
   <footer>
     <div class="wrap">
-      <p><strong>Alappuzha Smart Tour Guide</strong> — Informational cultural &amp; travel planning showcase for Kerala's "Venice of the East". Destination photographs sourced from Wikimedia Commons under Creative Commons / Public Domain licenses; inline SVG artwork serves as an automatic fallback.</p>
+      <p><strong>Alappuzha Smart Tour Guide</strong> — Independent informational and travel planning website for Kerala's "Venice of the East". This website is not affiliated with, endorsed by, or operated by a government authority. Wikimedia Commons images remain credited to their respective authors and licenses; inline SVG artwork serves as an automatic fallback. <a href="#legalNoticeDialog" id="legalNoticeLink" style="color: #FDE68A; font-weight: 600;">Disclaimer &amp; Legal Notice</a></p>
       <p>Verify local monument timings, temple dress codes, and weather advisories prior to travel.</p>
     </div>
   </footer>
+
+  <dialog id="legalNoticeDialog" class="legal-notice-dialog" aria-labelledby="legalNoticeTitle">
+    <h2 id="legalNoticeTitle">Disclaimer &amp; Legal Notice</h2>
+    <p>Travel costs and timings shown on this site are estimates. Confirm current prices and schedules with operators and venues before travel.</p>
+    <p>Wikimedia Commons images remain credited to their respective authors and licenses. Attribution for the houseboat photo is pending verification.</p>
+    <form method="dialog">
+      <button type="submit">Close</button>
+    </form>
+  </dialog>
 
   <div class="toast" id="toast" role="status" hidden></div>
 
@@ -1224,8 +1253,8 @@
           name: "Alappuzha Backwaters & Houseboats",
           category: "Backwaters",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Houseboat_in_backwaters_of_Kerala.JPG?width=900",
-          attribution: "Commons file: Houseboat in backwaters of Kerala.JPG — creator metadata not retrieved in this environment; verify on file page",
-          license: "See https://commons.wikimedia.org/wiki/File:Houseboat_in_backwaters_of_Kerala.JPG",
+          attribution: "Attribution pending verification — Commons file: Houseboat in backwaters of Kerala.JPG",
+          license: "See file page on Wikimedia Commons",
         location: "Alappuzha backwaters, Kerala",
         history: "Alappuzha\u2019s canal network and houseboat culture grew from the region\u2019s role as a coir and spice trading hub under the Travancore kingdom and later colonial commerce. Houseboats (kettuvallam) were traditionally used to carry goods; many were adapted for tourism from the late 20th century.",
         culture: "Houseboat stays are central to the modern Kerala backwater experience. Local cuisine (especially karimeen and toddy-shop style meals) is often served on board.",
@@ -1257,7 +1286,7 @@
           category: "Beaches",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Alappuzha_Beach_Light_House.jpg?width=900",
           attribution: "Photo by Rahul Suresh (Alappuzha Beach Light House.jpg)",
-          license: "CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Alappuzha_Beach_Light_House.jpg",
+          license: "CC BY-SA 4.0",
         location: "Alappuzha Beach, Alappuzha town",
         history: "The Alappuzha Lighthouse was first lit in 1862 and remains a landmark of the town\u2019s maritime history. The beach and pier area have long been associated with the old port and coastal trade.",
         culture: "Popular local promenade; evening walks and beach festivals are common. The lighthouse is a recognised tourist attraction maintained with public visiting hours on many weekdays.",
@@ -1272,8 +1301,8 @@
             "Adjacent Vijay Beach Park & maritime museum"
           ],
           bestTime: "November – February (4:30 PM – 6:30 PM)",
-          timings: "Tue–Sun approx. 9:00–11:45 & 14:00–17:30; closed Monday (confirm at venue)",
-          costLabel: "Indicative entry ~₹20 Indians / ~₹50 foreigners (confirm at venue; camera fees may apply)",
+          timings: "Beach: Open 24 hrs | Lighthouse: 9:00 AM – 11:45 AM & 2:00 PM – 5:30 PM (Closed Mondays)",
+          costLabel: "Free beach entry | ₹20 – ₹100 lighthouse & park",
           costBreakdown: "Beach access: Free | Lighthouse entry: ₹20 (Indians), ₹50 (Foreigners) | Camera/park extras: ₹20–₹50",
           options: [
             { label: "Beach Walk Only (Free)", min: 0, max: 0, perGroup: false },
@@ -1334,8 +1363,8 @@
             "Archaeological museum with antique sculptures & coins"
           ],
           bestTime: "Year-round (Morning hours for softer light)",
-          timings: "Tue–Sun approx. 9:00–13:00 & 14:00–16:30; closed Monday (Kerala Archaeology museum hours — confirm locally)",
-          costLabel: "Paid museum entry (published figures vary ~₹10–₹35 adults; confirm at ticket counter)",
+          timings: "9:30 AM – 4:30 PM (Closed on Mondays & public holidays)",
+          costLabel: "₹25 – ₹50 per person",
           costBreakdown: "Adult entry: ₹25–₹35 | Child entry: ₹10 | Still camera / parking fee: ₹20–₹50",
           options: [
             { label: "Standard Museum Ticket (₹35/person)", min: 25, max: 50, perGroup: false }
@@ -1380,7 +1409,7 @@
           category: "Nature",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Pathiramanal_Island.jpg?width=900",
           attribution: "Photo by SidhardhRamesh (View of Pathiramanal Island.jpg)",
-          license: "CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:View_of_Pathiramanal_Island.jpg",
+          license: "CC BY-SA 4.0",
         location: "Vembanad Lake, Muhamma panchayat, Alappuzha district",
         history: "Pathiramanal (\u2018midnight sand\u2019) is a small island in Vembanad Lake, noted in regional tourism literature for birdlife and its setting between Alappuzha and Kumarakom shores.",
         culture: "Popular as a nature stop on backwater routes; migratory birds are a seasonal highlight.",
@@ -1489,8 +1518,8 @@
             "Coir artworks, products and souvenir shop"
           ],
           bestTime: "Year-round (weekday mornings quieter)",
-          timings: "Approx. 9:30–17:00; often closed Monday (confirm with Coir Board / on site)",
-          costLabel: "Paid entry (reported ~₹20–₹50; confirm at venue / Coir Board)",
+          timings: "9:30 AM – 5:00 PM (Closed Mondays)",
+          costLabel: "₹20 – ₹50 per person",
           costBreakdown: "Adult entry ~₹20–₹50 | Child concession | Camera fee may apply (~₹50)",
           options: [
             { label: "Standard Entry (₹40/person)", min: 20, max: 50, perGroup: false }
@@ -1503,8 +1532,8 @@
           name: "Mannarasala Sree Nagaraja Temple",
           category: "Heritage & Temples",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Mannarasala_Temple.jpg?width=900",
-          attribution: "Commons file: Mannarasala_Temple.jpg — creator metadata not retrieved here; verify on file page",
-          license: "See https://commons.wikimedia.org/wiki/File:Mannarasala_Temple.jpg",
+          attribution: "Wikimedia Commons file: Mannarasala_Temple.jpg (creator attribution not fully verified in this build)",
+          license: "See file page on Wikimedia Commons",
         location: "Near Haripad, Alappuzha district",
         history: "Mannarasala Sree Nagaraja Temple is one of Kerala\u2019s foremost centres of serpent (Naga) worship, set in a sacred grove. Tradition links the site to ancient Naga reverence; the temple is widely documented in Kerala heritage sources.",
         culture: "Known for thousands of Naga idols in the grove and for the Ayilyam festival. Unique among major temples for the role of a female priestly tradition in certain rites.",
@@ -1534,8 +1563,8 @@
           name: "Karumadikuttan Buddha Statue",
           category: "Heritage & Temples",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Karumadikkuttan_Buddha_statue_Karumady_Alappuzha_Kerala_India_01.jpg?width=900",
-          attribution: "Photo by Vijayanrajapuram (Karumadikkuttan Buddha statue…)",
-          license: "CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Karumadikkuttan_Buddha_statue_Karumady_Alappuzha_Kerala_India_01.jpg",
+          attribution: "Photo by Vijayanrajapuram (Karumadikkuttan Buddha statue Karumady Alappuzha Kerala India 01.jpg)",
+          license: "CC BY-SA 4.0",
         location: "Karumady, near Ambalappuzha, Alappuzha district",
         history: "Karumadikuttan is a historic granite Buddha statue, an important remnant of Buddhism\u2019s presence in Kerala. The image is associated with regional archaeological interest and is often linked in local accounts to periods when Buddhism flourished in the area.",
         culture: "A quiet heritage stop reflecting Kerala\u2019s multi-religious historical layers beyond the dominant temple traditions.",
@@ -1566,7 +1595,7 @@
           category: "Heritage & Temples",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Mullakkal_Devi.jpg?width=900",
           attribution: "Photo by Ajeshunnithan (Mullakkal Devi.jpg)",
-          license: "CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Mullakkal_Devi.jpg",
+          license: "CC BY-SA 3.0",
         location: "Mullakkal, Alappuzha town",
         history: "Mullakkal Rajarajeswari Temple is a prominent Devi temple in the heart of Alappuzha. It is closely associated with the town\u2019s urban religious life and annual festival traditions.",
         culture: "The Mullakkal chirappu festival is a major local event. The temple is a familiar landmark for residents and visitors staying in town.",
@@ -1596,8 +1625,8 @@
           name: "Punnamada Lake & Nehru Trophy Course",
           category: "Backwaters",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Nehru_Trophy_Boat_Race.jpg?width=900",
-          attribution: "Commons file related to Nehru Trophy Boat Race — exact creator not verified in this environment; check file page",
-          license: "See Wikimedia Commons search for Nehru Trophy Boat Race",
+          attribution: "Wikimedia Commons file related to Nehru Trophy Boat Race / Punnamada (exact creator not fully verified in this build)",
+          license: "See file page on Wikimedia Commons",
         location: "Punnamada, Alappuzha",
         history: "Punnamada Lake is part of the Vembanad wetland system and is the traditional venue associated with the Nehru Trophy Boat Race (snake-boat race) held annually around the second Saturday of August.",
         culture: "Snake-boat racing is a defining cultural spectacle of Alappuzha, drawing large crowds and national attention.",
@@ -1628,7 +1657,7 @@
           category: "Culture & Literature",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Champakulam_-_St._Mary%27s_Church.jpg?width=900",
           attribution: "Photo by Ingo Mehling (Champakulam - St. Mary's Church.jpg)",
-          license: "CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Champakulam_-_St._Mary%27s_Church.jpg",
+          license: "CC BY-SA 4.0",
         location: "Champakulam, Kuttanad, Alappuzha district",
         history: "Champakulam is known for St. Mary\u2019s Forane Church (one of the historic churches of the region) and for the Champakulam Moolam boat race, among the older snake-boat events in the backwater calendar.",
         culture: "A classic Kuttanad water-village setting combining Christian heritage and boat-race tradition.",
@@ -1659,7 +1688,7 @@
           category: "Engineering & Heritage",
           imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Alappuzha_beach.jpg?width=900",
           attribution: "Photo by Vimaljoseph93 (Alappuzha beach.jpg) — historic pier / port area",
-          license: "CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Alappuzha_beach.jpg",
+          license: "CC BY-SA 4.0",
         location: "Historic port and canal precinct, Alappuzha town",
         history: "Alappuzha\u2019s commercial canals and port infrastructure are associated with the 18th-century development under Raja Kesavadas and the town\u2019s later growth as a coir and spice export centre. Heritage interpretation projects have been developed around surviving warehouses and waterways.",
         culture: "Illustrates how water transport shaped the urban form of the \u2018Venice of the East\u2019.",
@@ -1691,7 +1720,7 @@
         category: "Heritage & Temples",
         imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/CHETTIKULANGARA_TEMPLE.jpg?width=900",
         attribution: "Photo by RajeshUnuppally (CHETTIKULANGARA TEMPLE.jpg)",
-        license: "CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:CHETTIKULANGARA_TEMPLE.jpg",
+        license: "CC BY-SA 3.0",
         location: "Chettikulangara, near Kayamkulam, Alappuzha district",
         history: "Chettikulangara Bhagavathy Temple is a major Devi temple of Central Travancore, widely known for the Kettukazhcha festival (huge decorated structures) and the Kuthiyottam ritual.",
         culture: "Kettukazhcha and Kuthiyottam draw large numbers of devotees and are central to the temple\u2019s identity in Kerala festival culture.",
@@ -1728,6 +1757,33 @@
         selected: {},
         favourites: {}
       };
+
+      const tripPlanKey = "alappuzha_trip_plan";
+      try {
+        const savedPlan = JSON.parse(localStorage.getItem(tripPlanKey) || "null");
+        if (savedPlan && typeof savedPlan === "object" && !Array.isArray(savedPlan)) {
+          if (Number.isInteger(savedPlan.travelers) && savedPlan.travelers >= 1 && savedPlan.travelers <= 20) {
+            state.travelers = savedPlan.travelers;
+          }
+          if (savedPlan.selected && typeof savedPlan.selected === "object" && !Array.isArray(savedPlan.selected)) {
+            Object.entries(savedPlan.selected).forEach(([id, optionIndex]) => {
+              const destination = DESTINATIONS.find((d) => d.id === id);
+              if (destination && Number.isInteger(optionIndex) && optionIndex >= 0 && optionIndex < destination.options.length) {
+                state.selected[id] = optionIndex;
+              }
+            });
+          }
+        }
+      } catch (e) { /* ignore */ }
+
+      function saveTripPlan() {
+        try {
+          localStorage.setItem(tripPlanKey, JSON.stringify({
+            selected: state.selected,
+            travelers: state.travelers
+          }));
+        } catch (e) { /* ignore */ }
+      }
 
       // Load favourites from localStorage
       try {
@@ -1849,7 +1905,7 @@
 
       function renderCategoryPills() {
         const container = $("#categoryPills");
-        container.innerHTML = CATEGORIES.map((cat) => `
+        container.innerHTML = [...CATEGORIES, "Saved"].map((cat) => `
           <button type="button" class="pill" aria-pressed="${state.category === cat}" data-cat="${esc(cat)}">
             ${esc(cat)}
           </button>
@@ -1859,9 +1915,10 @@
       function getFilteredDestinations() {
         const q = state.query.trim().toLowerCase();
         const list = DESTINATIONS.filter((d) => {
-          const matchesCat = state.category === "All" || d.category === state.category;
+          const matchesCat = state.category === "All" || state.category === "Saved" || d.category === state.category;
+          const matchesSaved = state.category !== "Saved" || Object.prototype.hasOwnProperty.call(state.favourites, d.id);
           const haystack = (d.name + " " + d.category + " " + d.description + " " + d.highlights.join(" ")).toLowerCase();
-          return matchesCat && (!q || haystack.includes(q));
+          return matchesCat && matchesSaved && (!q || haystack.includes(q));
         });
 
         const getMinCost = (d) => d.options[0].min;
@@ -1942,6 +1999,7 @@
       }
 
       function renderBudgetCalculator() {
+        saveTripPlan();
         const selectedIds = Object.keys(state.selected);
         const listEl = $("#selectedList");
         $("#travelerCount").textContent = state.travelers;
@@ -2143,11 +2201,11 @@
           : null;
 
         const bounds = [];
-        DESTINATIONS.forEach((d) => {
+        DESTINATIONS.forEach((d, idx) => {
           if (typeof d.lat !== "number" || typeof d.lng !== "number") return;
           const marker = L.marker([d.lat, d.lng]);
           const imgHtml = d.imageUrl
-            ? `<img src="${esc(d.imageUrl)}" alt="${esc(d.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.remove();">`
+            ? `<img src="${esc(d.imageUrl)}" alt="${esc(d.name)}" width="320" height="168" loading="lazy" referrerpolicy="no-referrer" data-fallback-cat="${esc(d.category)}" data-fallback-idx="${idx}">`
             : "";
           const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}`;
           const popup = `
@@ -2233,9 +2291,11 @@
           : null;
 
         if (d.imageUrl) {
+          const globalIdx = DESTINATIONS.findIndex((x) => x.id === d.id);
           hero.innerHTML = `
-            <img src="${esc(d.imageUrl)}" alt="${esc(d.name)}" referrerpolicy="no-referrer"
-              onerror="this.onerror=null;this.parentNode.querySelector('img')?.remove(); if(!this.parentNode.querySelector('.detail-hero-fallback')){const f=document.createElement('div');f.className='detail-hero-fallback';f.textContent='${esc(d.name).replace(/'/g, "\\'")}';this.parentNode.insertBefore(f,this.parentNode.firstChild);}">
+            <img src="${esc(d.imageUrl)}" alt="${esc(d.name)}" width="720" height="200"
+              referrerpolicy="no-referrer" data-fallback-cat="${esc(d.category)}"
+              data-fallback-idx="${globalIdx}">
             <button type="button" class="detail-close" id="detailCloseBtn" aria-label="Close detail view">×</button>
           `;
         } else {
@@ -2416,6 +2476,11 @@
         if (det) {
           openDetail(det.getAttribute("data-detail"));
         }
+      });
+
+      $("#legalNoticeLink")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        $("#legalNoticeDialog")?.showModal();
       });
 
       /* Initial Render */
